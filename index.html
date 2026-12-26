@@ -3596,7 +3596,7 @@ function newScene(){ask(game()?'Novo level':'Nova cena',v=>{p.scenes.push(scene(
 function download(v,name,mime='application/json'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function file(accept,fn,mode='readAsText'){let a=document.createElement('input');a.type='file';a.accept=accept;a.onchange=()=>{let f=a.files[0];if(!f)return;if(!mode)return fn(f);let r=new FileReader();r.onload=()=>fn(r.result,f);r[mode](f)};a.click()}
 function valid(q){return q&&typeof q.name=='string'&&Array.isArray(q.tasks)&&Array.isArray(q.people)&&Array.isArray(q.textures)&&Array.isArray(q.scenes)&&q.scenes.length&&q.scenes.every(x=>['objects','art','clips','shots'].every(k=>Array.isArray(x[k])&&x[k].every(y=>y&&typeof y=='object')))}
-function importP(){file('.json',v=>{try{let q=JSON.parse(v);if(q.format==='ED1')return receive8(q);if(!valid(q))throw Error();q.id=uid();use(q)}catch{msg('Arquivo incompatível com o Espaço Diretor.')}})}
+function importP(){file('.json',v=>{try{let q=JSON.parse(v);if(['ED1','ED2'].includes(q.format))return receive8(q);if(!valid(q))throw Error();q.id=uid();use(q)}catch{msg('Arquivo incompatível com o Espaço Diretor.')}})}
 function field(label,path,key,type='text',after=''){let v=path.split('.').reduce((o,k)=>o[k],{s,p})[key],f=path.replace(/\.(\d+)/g,'[$1]')+'.'+key+'='+(type=='number'?'Number(this.value)':'this.value')+';save();'+after;return '<label>'+label+(type=='area'?'<textarea rows=4 oninput="'+esc(f)+'">'+esc(v)+'</textarea>':'<input type="'+type+'" '+(type=='number'?'step=any':'')+' value="'+esc(v)+'" oninput="'+esc(f)+'">')+'</label>'}
 function fields(path,items,after=''){return items.map(([l,k,t])=>field(l,path,k,t,after)).join('')}
 function del(path,i){return B('Excluir',"if(confirm('Excluir este item?')){"+path+".splice("+i+",1);draw()}",'ghost danger')}
@@ -3709,7 +3709,7 @@ cv.onpointermove=e=>{mouse=[e.clientX,e.clientY];if(op)return change(e);if(!drag
 cv.onpointerup=cv.onpointercancel=e=>{let moving=drag?.move!=null;drag=null;if(moving){if(op)finish(e.type==='pointercancel');else draw()}};cv.onpointerleave=()=>{mouse=null;over(-1)}}
 dispose=()=>{dead=true;window.removeEventListener('keydown',keys);resize.disconnect();world.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});maps.forEach(t=>t.dispose());r.dispose();r.forceContextLoss()}}
 const blockNames=['Ação','Personagem','Diálogo','Rubrica','Transição','Plano']
-function parseBlocks(){let mode=0;return (s.script||'').split('\n').map(v=>{let t=v.trim(),k=!t?0:/^\(.+\)$/.test(t)?3:mode===1||mode===3||mode===2?2:t.endsWith(':')?4:/^\s{8}/.test(v)||t===t.toUpperCase()&&t.length<40?1:0;mode=k;return {t,k}})}
+function parseBlocks(sc=s){let mode=0;return (sc.script||'').split('\n').map(v=>{let t=v.trim(),k=!t?0:/^\(.+\)$/.test(t)?3:mode===1||mode===3||mode===2?2:t.endsWith(':')?4:/^\s{8}/.test(v)||t===t.toUpperCase()&&t.length<40?1:0;mode=k;return {t,k}})}
 function syncScript(){s.script=s.blocks.map((b,i)=>['','                 ','         ','             ','                                  ',''][b.k]+b.t+([2,4].includes(b.k)&&s.blocks[i+1]?.k!==2?'\n':'')).join('\n');save()}
 function script(){s.blocks??=parseBlocks();grid(C(R(field('Cena','s','name')+field('Cabeçalho · INT./EXT.','s','slug'))+R(P('Nova cena','newScene()')+B('Decupagem','go(4)')+B('Laudas','go(16)')+B('Fountain','fountain()'))+'<br>'+R(blockNames.map((t,i)=>B(t,'typeBlock('+i+')','ghost')).join(''))+'<small>Enter continua · Tab muda o formato · Ctrl + Enter cria cena</small><div class=sheet><b id=slug></b><div id=blocks></div></div>'+R(B('Adicionar ação','insertBlock(s.blocks.length-1,0)','',13)+B('Personagens','go(14)'))),list());$('#slug').textContent=s.slug.toUpperCase();$('.grid label:nth-child(2) input').addEventListener('input',()=>$('#slug').textContent=s.slug.toUpperCase());showBlocks()}
 let bi=0
@@ -4180,7 +4180,7 @@ function room(){if(lastScene!==s){panel3=workshop?1:0;planView=false;lensFov=42;
 oi=Math.max(0,Math.min(oi,s.objects.length-1));let x=s.objects[oi],k='s.objects.'+oi
 if(x){x.rx??=0;x.rz??=0;x.repeat??=1}
 let head=workshop?R(B('Biblioteca','workshop=false;go(25)','',12)+B('Nova montagem','newAssembly()')+B('Salvar objeto','saveModel()','primary')+B('Baixar OBJ','exportObj(false)','',14))+R(field('Nome do modelo','s','name')+field('Descrição do conjunto','s','description')):levelBar()
-let bar=workshop?R(shapes.map((t,i)=>B(t,'add3('+i+')','',13)).join('')+B('OBJ','importMesh()','',12)):R(levelParts.map((t,i)=>B(t,'addPart('+i+')','',i===0?6:13)).join('')+B('Personagem','add3(6)','',2)+B('Personalizado','chooseCustom()','',12))
+let bar=workshop?R(shapes.map((t,i)=>B(t,'add3('+i+')','',13)).join('')+B('OBJ','importMesh()','',12)):R(levelParts.map((t,i)=>B(t,'addPart('+i+')','',i===0?6:13)+(i===0?B('Esfera','add3(1)','',13):'')).join('')+B('Personagem','add3(6)','',2)+B('Personalizado','chooseCustom()','',12))
 let camera=shotRef&&s.shots.includes(shotRef)?R(B('Salvar quadro','frameShot(s.shots.indexOf(shotRef))','primary',4)+B('Cancelar','go(12)')):''
 grid(camera+head+'<div class=palette6>'+bar+'</div><div class=hero id=view style="height:54vh"><div class="row top"><span id=hint class=tag>Perspectiva</span></div><span class=tag id=tip hidden style="position:absolute;pointer-events:none;bottom:16px;left:16px"></span>'+stageArrows()+'</div>'+R(B('Mover · G','threeControl("g")')+B('Girar · R','threeControl("r")')+B('Escala · S','threeControl("s")')+B('Focar · F','threeControl("f")')+B('↶','history3()')+B('↷','history3(false)')+(workshop?'':B('Testar lógica','testMode(this)','primary',10)))+'<small>Arraste uma seta para mover no eixo. Clique para avançar 0,1 m ou Shift + clique para recuar.</small>'+R(B('PNG','capture()','',14)+B('Atalhos','shortcuts()'))+(workshop?'':'<details><summary>Câmera e iluminação</summary>'+cameraPanel()+'</details>'),inspector6(x,k))
 $('.grid').classList.add('levels6');render3();paintMini();if(!workshop){$('#body').insertAdjacentHTML('beforeend','<br>'+levelFooter());bindCards()}
@@ -4337,6 +4337,147 @@ async function get8(i){let x=s.files8[i],f=await storage(x.id);if(f)download(f,x
 const spec8={
 1:['tasks'],2:['people'],3:['','slug script blocks'],4:['','shots'],5:['days9'],6:['','objects lights cam cards levelNote cut'],7:['','objects nodes'],8:['textures'],9:['','art duration transparent bg'],10:['','art duration transparent bg'],11:['','clips'],12:['','shots'],13:['cards slides'],14:['cast'],15:['logline synopsis argument','beat'],16:['','slug script blocks'],17:['wardrobe'],18:['costs'],19:['identity'],20:['','nodes'],21:['docs'],22:['tasks weekStart'],23:['brain'],24:['concept universe mechanics aesthetic'],25:['models','objects'],10000:['','brief8 files8']}
 function hash8(v){let h=7;for(let c of JSON.stringify(v)??'')h=Math.imul(h,31)+c.charCodeAt(0)|0;return h}
+
+const titles10={cast:'Personagem',nodes:'Etapa',shots:'Plano',cards:'Cartão',slides:'Slide',brain:'Ideia',days9:'Diária',models:'Modelo',objects:'Objeto',art:'Camada',clips:'Clipe',files8:'Anexo',costs:'Despesa',wardrobe:'Figurino',lights:'Luz',textures:'Textura',docs:'Documento',identity:'Identidade',blocks:'Bloco',tasks:'Meta',people:'Equipe',custom:'Aba'}
+const fields10={name:'nome',history:'história',design:'visual',log:'continuidade',gx:'posição X',gy:'posição Y',photo:'foto',links:'ligações',state:'estado',owners:'responsáveis',items:'itens',text:'texto',date:'data',description:'descrição'}
+function byItem10(r){return !!titles10[r.k]&&Array.isArray(r.v)&&r.v.every(x=>x&&typeof x==='object'&&!Array.isArray(x))}
+function id10(k,x){return x.keyED10||(k==='shots'?x.sid9:k==='files8'?null:x.id)}
+function ensure10(rows){
+ let saveNeeded=false
+ for(let r of rows.filter(byItem10)){
+ let used=new Set()
+ for(let x of r.v){
+ if(!id10(r.k,x)||used.has(id10(r.k,x))){x.keyED10=uid();saveNeeded=true}
+ used.add(id10(r.k,x))
+ }}
+ if(saveNeeded)save()
+}
+function fingerprint10(x){return Object.fromEntries(Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>[k,stamp10(v)]))}
+function baseline10(rows){
+ ensure10(rows)
+ return Object.fromEntries(rows.filter(byItem10).map(r=>[r.key,Object.fromEntries(r.v.map(x=>[id10(r.k,x),fingerprint10(x)]))]))
+}
+function delta10(rows,b){
+ ensure10(rows)
+ return rows.filter(r=>{
+ r.was=b.initial?.[r.key]??b.base[r.key]
+ if(byItem10(r)){
+ let original=b.items10?.[r.key]||{}
+ r.before10={}
+ r.v=r.v.filter(x=>{
+ let id=id10(r.k,x),base=Object.hasOwn(original,id)?original[id]:null
+ if(!base)return true
+ let keys=Object.keys(x).filter(k=>x[k]!==undefined&&hash8(x[k])!==valueHash10(base[k]))
+ if(!keys.length)return false
+ r.before10[id]=Object.fromEntries(keys.map(k=>[k,base[k]??null]))
+ return true
+ })
+ return !!r.v.length
+ }
+ return b.base[r.key]!==hash8(r.v)&&r.v!==undefined
+ })
+}
+function expanded10(rows,current){
+ let result=[]
+ for(let r of rows){
+ if(!byItem10(r)){result.push(r);continue}
+ let seen=current.get(r.key)||[]
+ for(let x of r.v){
+ let id=id10(r.k,x),prior=seen.find(y=>id&&id10(r.k,y)===id),change=r.before10?.[id],clash=[],keys=[]
+ if(prior){
+ let next={...prior};if(r.k==='files8')next.id=x.id
+ for(let k of Object.keys(change||x)){
+ if(['__proto__','constructor','prototype','id','sid9','keyED10'].includes(k)||!Object.hasOwn(x,k)||hash8(x[k])===hash8(prior[k]))continue
+ if(change?.[k]?.list&&Array.isArray(prior[k])&&Array.isArray(x[k])){let m=nested10(prior[k],x[k],change[k].list);if(m.clash)clash.push(k);next[k]=m.v;if(hash8(m.v)!==hash8(prior[k]))keys.push(k);continue}if(!change||!Object.hasOwn(change,k)||(prior[k]===undefined?null:hash8(prior[k]))!==valueHash10(change[k]))clash.push(k)
+ keys.push(k);next[k]=x[k]
+ }
+ if(!keys.length)continue
+ x=next
+ }else if(change)clash.push('item removido')
+ let title=x.name||x.title||x.date||x.text||x.t||titles10[r.k]
+ let note=keys.map(k=>fields10[k]||k).join(', ')
+ let comparisons=clash.filter(k=>prior&&typeof x[k]==='string'&&x[k].length<400).map(k=>(fields10[k]||k)+' · atual “'+String(prior[k]??'').slice(0,150)+'” → recebido “'+x[k]+'”').join(' / ')
+ result.push({...r,v:[x],unit10:true,prior10:prior,clashes10:clash,keys10:keys,conflict10:!!clash.length,title10:titles10[r.k]+' · '+String(title).slice(0,100),note10:(prior?'Atualizar '+note:'Adicionar')+(comparisons?' · '+comparisons:'')})
+ }}
+ return result
+}
+function applyItem10(q,k,sc,x){
+ let container=sc?q.scenes.find(y=>y.id===sc):q,list=container[k]??=[],id=id10(k,x),i=list.findIndex(y=>id&&id10(k,y)===id)
+ if(i>=0){list[i]=x;return}
+ if(['cast','nodes'].includes(k)){
+ x.gx??=30+list.length%3*242;x.gy??=35+Math.floor(list.length/3)*166
+ let loops=0;while(loops++<list.length&&list.some(y=>Math.abs(y.gx-x.gx)<210&&Math.abs(y.gy-x.gy)<145))x.gy+=166
+ }
+ if(['brain','cards'].includes(k)&&Number.isFinite(x.x)&&Number.isFinite(x.y)){
+ let steps=0;while(steps++<list.length&&list.some(y=>y.x===x.x&&y.y===x.y)){x.x+=32;x.y+=32}
+ }
+ list.push(x)
+}
+function recipient10(i,b){
+ if(b)return '<label>Nome de quem devolve<input id=who10 maxlength=100 value="'+esc(b.recipient10?.name||'')+'" placeholder="Seu nome"></label>'
+ let preferred=p.tasks[i]?.owners?.[0]
+ return '<label>Enviar para<select id=who10><option value="">Sem destinatário definido</option>'+p.people.map((x,j)=>'<option value="'+j+'" '+(preferred===x.id?'selected':'')+'>'+esc(x.name)+(x.role?' · '+esc(x.role):'')+'</option>').join('')+'</select></label><small>O nome acompanha o pacote e a devolução.</small>'
+}
+function person10(b){
+ let el=$('#who10')
+ if(b)return {name:el.value.trim()||b.recipient10?.name||'Sem identificação'}
+ let x=p.people[el.value];return x?{name:x.name}:null
+}
+
+
+
+function one10(r){return ['tasks','people','custom'].includes(r.k)&&r.id}
+function wrap10(rows){return rows.map(r=>one10(r)?{...r,v:[r.v]}:r)}
+function unwrap10(rows){return rows.map(r=>one10(r)&&Array.isArray(r.v)?{...r,v:r.v[0]}:r)}
+function child10(o){return o.keyED10||o.id||o.sid9}
+function prepChildren10(obj){
+ for(let a of Object.values(obj))if(Array.isArray(a)){
+ let seen=new Set()
+ for(let x of a)if(x&&typeof x==='object'&&!Array.isArray(x)){
+ if(!child10(x)||seen.has(child10(x)))x.keyED10=uid()
+ seen.add(child10(x));prepChildren10(x)
+ }}
+}
+function prepare10(rows){
+ for(let r of wrap10(rows))if(byItem10(r))for(let x of r.v)prepChildren10(x)
+ save()
+}
+function stamp10(v){
+ if(!Array.isArray(v))return hash8(v)
+ return {hash:hash8(v),list:Object.fromEntries(v.filter(x=>x&&typeof x==='object'&&child10(x)).map(x=>[child10(x),fingerprint10(x)]))}
+}
+function valueHash10(x){return typeof x==='object'&&x?x.hash:x}
+function nested10(local,incoming,base){
+ let v=structuredClone(local),clash=false
+ for(let x of incoming){
+ if(!x||typeof x!=='object'){if(!v.includes(x))v.push(x);continue}
+ let id=child10(x),y=v.find(z=>z&&child10(z)===id),b=Object.hasOwn(base,id)?base[id]:null
+ if(!y){if(!b)v.push(x);else if(Object.keys(x).some(k=>hash8(x[k])!==valueHash10(b[k]))){clash=true;v.push(x)}continue}
+ for(let k of Object.keys(x)){
+ if(['constructor','prototype','__proto__'].includes(k)||hash8(x[k])===hash8(y[k])||hash8(x[k])===valueHash10(b?.[k]))continue
+ if(Array.isArray(x[k])&&Array.isArray(y[k])){let z=nested10(y[k],x[k],b?.[k]?.list||{});y[k]=z.v;clash||=z.clash;continue}
+ if(!b||hash8(y[k])!==valueHash10(b?.[k]))clash=true
+ y[k]=x[k]
+ }}
+ return {v,clash}
+}
+function review10(rows,values){
+ let map=new Map(values)
+ for(let r of rows)if(one10(r)&&map.has(r.key))map.set(r.key,[map.get(r.key)])
+ return unwrap10(expanded10(wrap10(rows),map))
+}
+function preview10(r,i,old,a,values){
+ let clash=r.unit10?r.conflict10:old.get(r.key)!==r.was&&old.get(r.key)!==hash8(r.v)
+ let prev=values.get(r.key),txt=clash&&typeof r.v==='string'&&typeof prev==='string'&&['brief8','argument','synopsis','logline','concept','universe','mechanics','aesthetic','levelNote','beat','script'].includes(r.k)
+ let sc=a.scenes.find(x=>x.id===r.sc),incoming=Array.isArray(r.v)?r.v[0]:r.v;let extra=r.prior10&&r.clashes10?.length?r.clashes10.map((k,j)=>'<label>'+esc(fields10[k]||k)+'<select data-decision10="'+i+'-'+j+'"><option value="keep">Manter atual</option>'+(typeof incoming[k]==='string'&&typeof r.prior10[k]==='string'&&['notes','history','design','log','t','text','detail','description','obs','boardNote','code','brief8'].includes(k)?'<option value="append">Acrescentar ao final</option>':'')+'<option value="replace">Usar recebido</option></select></label>').join(''):'';if(extra&&r.keys10.some(k=>!r.clashes10.includes(k)))clash=false;
+ return '<label><input type=checkbox data-merge="'+i+'" '+(clash?'':'checked')+'> '+(clash?'⚠ Conflito · ':'')+esc((sc?sc.name+' · ':'')+(r.title10||r.v?.name||r.k))+'<small>'+esc(r.note10||JSON.stringify(r.v)?.slice(0,120))+'</small></label>'+extra+(txt?'<small>Atual · '+esc(prev.slice(0,160))+'</small><select id="combine10'+i+'"><option value="append">Acrescentar após o texto atual</option><option value="replace">Usar somente o texto recebido</option></select>':'')
+}
+function resolve10(r,i,values){
+ if(r.prior10&&r.clashes10?.length){let x=Array.isArray(r.v)?r.v[0]:r.v;r.clashes10.forEach((k,j)=>{let mode=document.querySelector('[data-decision10="'+i+'-'+j+'"]').value;if(mode==='keep')x[k]=r.prior10[k];else if(mode==='append')x[k]=r.prior10[k]+'\n\n'+x[k]})}if($('#combine10'+i)?.value==='append')return {...r,v:values.get(r.key)+'\n\n'+r.v}
+ return r
+}
+
+
 function rows8(q,ns,only){
  let map=new Map(),put=(k,v,sc='',id='')=>{let key=JSON.stringify([k,sc,id]);map.set(key,{key,k,v,sc,id})}
  for(let n of ns){
@@ -4351,22 +4492,22 @@ function rows8(q,ns,only){
 }
 function share8(i=-1){
  let back=p.packet8,ns=[...new Set([...available8(),page])].filter(Boolean)
- modal(back?'Devolver alterações':'Enviar abas','<p class=dim>A OD inclui todas as diárias, os planos escolhidos e a equipe convocada. Inclui nomes das cenas e, nas metas, nomes dos responsáveis. Equipe inclui contatos. Vetor e Motion usam a mesma arte, Decupagem e Storyboard compartilham planos, Objetos inclui as peças dos levels.</p><div class=choices8>'+ns.map(n=>'<label><input type=checkbox data-tab8="'+n+'" '+(n===(i>=0?1:page||1)?'checked':'')+'> '+esc(label5(n))+'</label>').join('')+'</div>'+(i>=0?'<p>Somente a meta selecionada · '+esc(p.tasks[i].name)+'</p>':'')+'<p class=dim>Som inclui os anexos. Vídeos, documentos e demais mídias locais precisam ser enviados separadamente. Qualquer pessoa com o link pode ler esta cópia.</p><br>'+R(B('Baixar pacote JSON','send8('+i+',false)','primary',14)+B('Copiar link','send8('+i+',true)')+B('Receber JSON','importP()','',12)))
+ modal(back?'Devolver alterações':'Enviar abas',recipient10(i,back)+'<p class=dim>A OD inclui todas as diárias, os planos escolhidos e a equipe convocada. Inclui nomes das cenas e, nas metas, nomes dos responsáveis. Equipe inclui contatos. Vetor e Motion usam a mesma arte, Decupagem e Storyboard compartilham planos, Objetos inclui as peças dos levels.</p><div class=choices8>'+ns.map(n=>'<label><input type=checkbox data-tab8="'+n+'" '+(n===(i>=0?1:page||1)?'checked':'')+'> '+esc(label5(n))+'</label>').join('')+'</div>'+(i>=0?'<p>Somente a meta selecionada · '+esc(p.tasks[i].name)+'</p>':'')+'<p class=dim>Som inclui os anexos. Vídeos, documentos e demais mídias locais precisam ser enviados separadamente. Qualquer pessoa com o link pode ler esta cópia.</p><br>'+R(B('Baixar pacote JSON','send8('+i+',false)','primary',14)+B('Copiar link','send8('+i+',true)')+B('Receber JSON','importP()','',12)))
 }
 async function send8(i,url){
  try{
  let ns=[...document.querySelectorAll('[data-tab8]:checked')].map(x=>+x.dataset.tab8)
  if(!ns.length)return msg('Escolha pelo menos uma aba.')
- let b=p.packet8,only=p.tasks[i]?.id||b?.only,rows=rows8(p,ns,only)
- if(b)rows=rows.filter(r=>{r.was=b.initial?.[r.key]??b.base[r.key];return b.base[r.key]!==hash8(r.v)&&r.v!==undefined})
+ if(ns.some(n=>[3,16].includes(n)))for(let sc of p.scenes)sc.blocks??=parseBlocks(sc);let b=p.packet8,only=p.tasks[i]?.id||b?.only,rows=rows8(p,ns,only)
+ let recipient=person10(b);prepare10(rows);if(b){rows=unwrap10(delta10(wrap10(rows),b));rows=rows.filter(r=>r.k!=='script'||!p.scenes.find(s=>s.id===r.sc)?.blocks)}else ensure10(rows)
  if(!rows.length)return msg('Nenhuma alteração para devolver.')
- let ids=new Set(rows.flatMap(r=>r.k==='days9'?r.v.flatMap(d=>d.crew):r.k==='tasks'?r.v.owners:[])),pack={format:'ED1',root:b?.root||p.id,back:!!b,name:p.name,type:p.type,ns,only,scenes:p.scenes.map(({id,name})=>({id,name})),owners:p.people.filter(x=>ids.has(x.id)).map(({id,name,role})=>({id,name,role:ns.includes(5)?role:''})),rows,files:{}}
+ let ids=new Set(rows.flatMap(r=>r.k==='days9'?r.v.flatMap(d=>d.crew):r.k==='tasks'?r.v.owners:[])),pack={format:b?'ED2':'ED1',destinatario:b?b.recipient10:recipient,autor:b?recipient.name:undefined,root:b?.root||p.id,back:!!b,name:p.name,type:p.type,ns,only,scenes:p.scenes.map(({id,name})=>({id,name})),owners:p.people.filter(x=>ids.has(x.id)).map(({id,name,role})=>({id,name,role:ns.includes(5)?role:''})),rows,files:{}}
  for(let r of rows)if(r.k==='files8')for(let a of r.v||[]){
  if(url)throw Error('Com anexos, use Baixar pacote JSON.')
  let f=await storage(a.id);if(!f)throw Error('Arquivo ausente · '+a.name)
  pack.files[a.id]=await new Promise((ok,no)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(f)})}
  let str=JSON.stringify(pack)
- if(!url)return download(str,p.name+(b?' - retorno':' - abas')+'.json')
+ if(!url)return download(str,p.name+(b?' - retorno':' - abas')+(recipient?.name?' - '+recipient.name.replace(/[\\/:*?"<>|]/g,'_'):'')+'.json')
  if(!/^https?:$/.test(location.protocol))throw Error('O link precisa do site hospedado. Neste computador use o pacote JSON.')
  if(str.length>2000000)throw Error("Use o pacote JSON.");let data=fflate.zlibSync(fflate.strToU8(str));if(data.length>4300)throw Error('Conteúdo grande para link. Use o pacote JSON.')
  let link=location.origin+location.pathname+'#ed='+btoa(String.fromCharCode(...data));link8={task:only,url:link};copy8(link)
@@ -4377,27 +4518,28 @@ function write8(q,a,rows){
  for(let x of a.owners)if(rows.some(r=>r.k==='days9'?r.v.some(d=>d.crew.includes(x.id)):r.k==='tasks'&&r.v.owners.includes(x.id))&&!q.people.some(y=>y.id===x.id))q.people.push({id:x.id,name:x.name,role:x.role||''})
  for(let r of rows){
  let {k,v,sc,id}=r;if(v===undefined)continue
+ if(a.back&&byItem10(r)){for(let x of v)applyItem10(q,k,sc,x);continue}
  if(k==='custom'||k==='tasks'||k==='people'){
  let i=q[k].findIndex(x=>x.id===id)
  if(k==='tasks')v={...v,scene:Math.max(0,q.scenes.findIndex(x=>x.id===v.scene))}
  q[k][i<0?q[k].length:i]=v
  }else (sc?q.scenes.find(x=>x.id===sc):q)[k]=v
  }
- if(!valid(q))throw Error()
+ for(let sc of q.scenes)if(a.back&&sc.blocks&&rows.some(r=>r.sc===sc.id&&r.k==='blocks'))sc.script=sc.blocks.map((b,i)=>['','                 ','         ','             ','            ',''][b.k]+b.t+([2,4].includes(b.k)&&sc.blocks[i+1]?.k!==2?'\n':'')).join('\n');if(!valid(q))throw Error()
 }
 function receive8(a){
  if(!a.scenes?.length||!a.ns.every(n=>Number.isInteger(n)&&n>0&&n<=10000)||!a.rows.every(r=>a.ns.some(n=>spec8[n]?(spec8[n][r.sc?1:0]||'').split(' ').includes(r.k)&&!!r.k:r.k==='custom')))throw Error()
  let orig=a.back&&Object.hasOwn(db,a.root)?db[a.root]:null
  if(a.back&&!orig)return msg('Abra o retorno no navegador do projeto original.')
- let old=new Map(orig?rows8(orig,a.ns,a.only).map(r=>[r.key,hash8(r.v)]):[])
- modal(a.back?'Revisar retorno':'Abrir cópia de trabalho','<h3>'+esc(a.name)+'</h3><p>'+a.ns.map(n=>esc(n===10000?'Som':tabs[n]||'Personalizada')).join(' · ')+'</p><p class=dim>Abra somente pacotes de confiança. '+(orig?'Os campos marcados serão substituídos. Confira os conflitos antes de aplicar.':'Edite a cópia e use Devolver para enviar seu trabalho.')+'</p>'+(orig?'<div class=choices8>'+a.rows.map((r,i)=>{let clash=old.get(r.key)!==r.was;return '<label><input type=checkbox data-merge="'+i+'" '+(clash?'':'checked')+'> '+(clash?'⚠ Conflito · ':'')+esc(a.scenes.find(x=>x.id===r.sc)?.name||r.v?.name||'Projeto')+' · '+esc(r.k)+'<small>'+esc(JSON.stringify(r.v)?.slice(0,90))+'</small></label>'}).join('')+'</div>':'<br>')+'<button id=receive8 class=primary>'+(orig?'Incorporar seleção':'Criar cópia')+'</button>')
- $('#receive8').onclick=async()=>{try{
- let rows=orig?[...document.querySelectorAll('[data-merge]:checked')].map(x=>a.rows[x.dataset.merge]):a.rows
+ let currentRows=orig?rows8(orig,a.ns,a.only):[],old=new Map(currentRows.map(r=>[r.key,hash8(r.v)])),values10=new Map(currentRows.map(r=>[r.key,r.v]));if(orig){for(let r of currentRows)if(r.k==='custom')values10.set(r.key,orig.custom.find(x=>x.id===r.id));for(let x of orig.custom)values10.set(JSON.stringify(['custom','',x.id]),x);a.rows=review10(a.rows,values10)}
+ modal(a.back?'Revisar retorno':'Abrir cópia de trabalho','<h3>'+esc(a.name)+'</h3><p class=mint>'+esc(a.back?'Devolvido por '+(a.autor||'Pessoa não identificada'):a.destinatario?.name?'Para '+a.destinatario.name:'')+'</p><p>'+a.ns.map(n=>esc(n===10000?'Som':tabs[n]||'Personalizada')).join(' · ')+'</p><p class=dim>Abra somente pacotes de confiança. '+(orig?'Novos itens são adicionados. Apenas os campos alterados serão atualizados. Conflitos ficam desmarcados. Para resolver um conflito, escolha como combinar e marque o item. Sem menu, marcar usa o recebido.':'Edite a cópia e use Devolver para enviar seu trabalho.')+'</p>'+(orig?'<div class=choices8>'+a.rows.map((r,i)=>{return preview10(r,i,old,a,values10)}).join('')+'</div>':'<br>')+'<button id=receive8 class=primary>'+(orig?'Incorporar seleção':'Criar cópia')+'</button>')
+ document.querySelectorAll('[data-decision10]').forEach(el=>el.onchange=()=>{if(el.value!=='keep')document.querySelector('[data-merge="'+el.dataset.decision10.split('-')[0]+'"]').checked=true});$('#receive8').onclick=async()=>{try{
+ let rows=orig?[...document.querySelectorAll('[data-merge]:checked')].map(x=>resolve10(a.rows[x.dataset.merge],x.dataset.merge,values10)):a.rows
  if(!rows.length)return msg('Escolha alterações.')
  let initial=Object.fromEntries(rows.map(r=>[r.key,hash8(r.v)]));let q=orig?structuredClone(orig):{...project(a.name+' · colaboração',a.type),custom:[],scenes:[],modules:a.ns.filter(n=>spec8[n]),soundReady:true}
  for(let r of rows)if(r.k==='files8')for(let x of r.v||[]){let src=a.files[x.id];if(!/^data:[^,]*;base64,/.test(src))throw Error();let f=new Blob([Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0))],{type:src.slice(5,src.indexOf(';'))});x.id=uid();await storage(x.id,f)}
  write8(q,a,rows)
- if(!orig){q.packet8={root:a.root,only:a.only,initial,base:{}};use(q);q.packet8.base=Object.fromEntries(rows8(q,available8(),a.only).map(r=>[r.key,hash8(r.v)]));save();hist8=[JSON.stringify(q)];pos8=0}
+ if(!orig){q.packet8={root:a.root,only:a.only,initial,base:{},recipient10:a.destinatario};use(q);let snapshot=rows8(q,available8(),a.only);prepare10(snapshot);q.packet8.items10=baseline10(wrap10(snapshot));q.packet8.base=Object.fromEntries(snapshot.map(r=>[r.key,hash8(r.v)]));save();hist8=[JSON.stringify(q)];pos8=0}
  else{if(last8!==orig.id){last8=orig.id;hist8=[JSON.stringify(orig)];pos8=0}use(q);msg('Incorporado · Ctrl Z para desfazer')}
  }catch{msg('Não foi possível abrir o pacote.')}}
 }
@@ -4424,7 +4566,7 @@ async function pasteFrame8(f,i){
 
 
 if(!Object.keys(db).length&&localStorage.planoDB==="{}"){p=project("Sem projeto","Produção híbrida");s=p.scenes[0];applyLook()}else if(p&&valid(p)&&!(p.name==="Estação Aurora"&&!localStorage.planoV2))draw();else use(project("Minha produção","Produção híbrida"));localStorage.planoV2="1";projects()
-function fromHash8(){if(location.hash.startsWith('#ed=')){try{let v=location.hash.slice(4);if(v.length>6000)throw Error();let a=JSON.parse(fflate.strFromU8(fflate.unzlibSync(Uint8Array.from(atob(v),c=>c.charCodeAt(0)),{out:new Uint8Array(3000000)})));if(a.format==='ED1')receive8(a)}catch{msg('Link inválido.')}}}
+function fromHash8(){if(location.hash.startsWith('#ed=')){try{let v=location.hash.slice(4);if(v.length>6000)throw Error();let a=JSON.parse(fflate.strFromU8(fflate.unzlibSync(Uint8Array.from(atob(v),c=>c.charCodeAt(0)),{out:new Uint8Array(3000000)})));if(['ED1','ED2'].includes(a.format))receive8(a)}catch{msg('Link inválido.')}}}
 fromHash8();window.addEventListener('hashchange',fromHash8)
 </script></html>
 
