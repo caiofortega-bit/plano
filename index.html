@@ -104,6 +104,18 @@ body.printing9 #out9{display:block!important;print-color-adjust:exact;-webkit-pr
 @media print{body:has(#print11)>*:not(#print11){display:none!important}body:has(#print11){display:block!important;overflow:visible!important;height:auto!important;margin:0!important}#print11{display:block;font-size:12pt;page:doc11}#print11 h2{break-after:avoid;font-size:14pt;margin:16pt 0 8pt}}
 @page doc11{size:A4;margin:22mm}
 
+
+header .side12{display:inline-flex;align-items:center;justify-content:center;padding:8px}
+@media(min-width:781px){body.fold12 aside{display:none}body.fold12 main{margin-left:0}}
+.more12{position:relative;flex:none;padding:0;border:none;margin:0}
+.more12 summary{display:flex;cursor:pointer;align-items:center;justify-content:center;letter-spacing:2px;height:38px;width:44px;background:var(--s);border:1px solid var(--l);border-radius:10px}
+.more12 summary::-webkit-details-marker{display:none}
+.more12[open] summary,.more12 summary:hover{color:var(--m);border-color:var(--m)}
+.more12>div{position:absolute;right:0;top:44px;z-index:150;min-width:210px;border-radius:13px;border:1px solid var(--l);background:var(--s);box-shadow:0 10px 32px #0005;padding:9px}
+.more12 small{display:block;font-size:10px;letter-spacing:1px;padding:7px 12px}
+.more12 button{width:100%;justify-content:flex-start}
+
+.more12{margin-left:auto}.more12>div{max-width:calc(100vw - 38px)}
 </style><aside></aside><main><header></header><article></article></main><dialog></dialog><div id=toast hidden></div>
 <script>/*MIT License
 
@@ -3609,8 +3621,8 @@ function field(label,path,key,type='text',after=''){let v=path.split('.').reduce
 function fields(path,items,after=''){return items.map(([l,k,t])=>field(l,path,k,t,after)).join('')}
 function del(path,i){return B('Excluir',"if(confirm('Excluir este item?')){"+path+".splice("+i+",1);draw()}",'ghost danger')}
 function draw(){if(p.packet8&&!available8().includes(page))page=available8()[0];inHub=false;let scrollNav=$("aside").scrollTop;testing=false;dispose();dispose=()=>{};s=p.scenes[si];prepare();init5();init6();init8();odInit9();p.feedback11??=[];if(!p.modules.includes(10001))p.modules.push(10001);if(!p.packet8&&p.type==="Animação"&&!p.modules.includes(10002))p.modules.push(10002);p.scenes.forEach(sc=>sc.files8??=[]);if(!p.soundReady){p.soundReady=true;if(!p.modules.includes(10000))p.modules.push(10000)}if(page===25&&workshop){s=p.work;s.objects.forEach(o=>o.id??=uid())}p.refs??=[];p.cast??=[];save();$('aside').innerHTML=nav5();
-$('header').innerHTML=B('',"$('aside').classList.toggle('open')",'mobile',15)+'<b>'+esc(p.name)+'</b><span class=dim>/</span>'+esc(label5(page))+right('<small id=saved>'+(local?'✓ Salvo localmente':'⚠ Exporte o JSON')+'</small>')+B('JSON',"download(JSON.stringify(p,null,2),p.name+'.json')",'',14)+'<button title="Desfazer · Ctrl Z" onclick="undo8()">↶</button><button title="Refazer · Ctrl Shift Z" onclick="undo8(1)">↷</button>'+(p.packet8?"":B("Nuvem","syncUI()"))+B(p.packet8?"Devolver":"Enviar abas","share8()","primary",2)
-$('article').innerHTML=R('<div><h1>'+esc(page?label5(page):p.name)+'</h1><span class=dim>'+esc(p.type)+' · '+p.scenes.length+(game()?' levels':p.scenes.length===1?' cena':' cenas')+' · '+p.people.length+(p.people.length===1?' integrante':' integrantes')+'</span></div>'+right(page>=23||[5,13,14,15,16,17,18,19,21,22].includes(page)?"":page>=3?levelSwitcher():page==1?P('Nova meta','task()'):page==2?P('Pessoa','person()'):P(game()?'Novo level':'Nova cena','newScene()'))+(page>=3&&page<23&&![5,13,14,15,16,17,18,19,21,22].includes(page)?B(game()?'Level':'','newScene()','',13):''))+'<div id=body></div>';if([3,4,14,15,16,23,24,10000,10001].includes(page)||page>=26&&page<10000)$('#body').insertAdjacentHTML('beforebegin',R(B('PDF','export11(false)','',14)+B('Word / Docs','export11(true)','',14)));if(page===10001)comments11();else if(page===10002)compare11();else if(page===10000)sound8();else if(page>=26)customView();else [home,tasks,team,script,shots,order,levelView,logic,textures,editor,editor,video,board,cardsPage,graphPage,argumentPage,pages,costumes,money,library,simplePuzzle,library,calendar,cardsPage,bible,catalog][page]();$("aside").scrollTop=scrollNav}
+$('header').innerHTML=sidebar12()+'<b>'+esc(p.name)+'</b><span class=dim>/</span>'+esc(label5(page))+right('<small id=saved>'+(local?'✓ Salvo localmente':'⚠ Exporte o JSON')+'</small>')+B('JSON',"download(JSON.stringify(p,null,2),p.name+'.json')",'',14)+'<button title="Desfazer · Ctrl Z" onclick="undo8()">↶</button><button title="Refazer · Ctrl Shift Z" onclick="undo8(1)">↷</button>'+(p.packet8?"":B("Nuvem","syncUI()"))+B(p.packet8?"Devolver":"Enviar abas","share8()","primary",2)
+$('article').innerHTML=R('<div><h1>'+esc(page?label5(page):p.name)+'</h1><span class=dim>'+esc(p.type)+' · '+p.scenes.length+(game()?' levels':p.scenes.length===1?' cena':' cenas')+' · '+p.people.length+(p.people.length===1?' integrante':' integrantes')+'</span></div>'+right(page>=23||[5,13,14,15,16,17,18,19,21,22].includes(page)?"":page>=3?levelSwitcher():page==1?P('Nova meta','task()'):page==2?P('Pessoa','person()'):P(game()?'Novo level':'Nova cena','newScene()'))+(page>=3&&page<23&&![5,13,14,15,16,17,18,19,21,22].includes(page)?B(game()?'Level':'','newScene()','',13):''))+'<div id=body></div>';if([3,4,14,15,16,23,24,10000,10001].includes(page)||page>=26&&page<10000)$('#body').previousElementSibling.insertAdjacentHTML('beforeend',menu12());if(page===10001)comments11();else if(page===10002)compare11();else if(page===10000)sound8();else if(page>=26)customView();else [home,tasks,team,script,shots,order,levelView,logic,textures,editor,editor,video,board,cardsPage,graphPage,argumentPage,pages,costumes,money,library,simplePuzzle,library,calendar,cardsPage,bible,catalog][page]();$("aside").scrollTop=scrollNav}
 document.addEventListener('click',e=>{if(!e.target.closest('.mobile'))$('aside').classList.remove('open')})
 const body=h=>$('#body').innerHTML=h,grid=(a,b)=>body('<div class=grid><div class=stack>'+a+'</div><div class=stack>'+b+'</div></div>'),av=i=>'<span class=avatar style="background:'+(['#c4b1fe','#99d4ff','#ffc293'][i%3]||'#ccc')+'">'+esc(p.people[i]?.name.split(' ').map(t=>t[0]).join('').slice(0,2)||'?')+'</span>'
 function list(){return C(R('<h2>'+(game()?'Levels':'Cenas')+'</h2>'+right(B('','newScene()','ghost',13)))+p.scenes.map((x,i)=>B('<b class=mint>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x.name)+'<small>'+x.shots.length+' planos · '+x.objects.length+' objetos</small></span>','pick('+i+')','scene '+(i==si?'on':''))).join('')+B('Editar roteiro','go(3)','ghost',3))}
@@ -3845,7 +3857,7 @@ window.addEventListener('afterprint',()=>{document.body.classList.remove('printi
 
 
 function argumentPage(){grid(C(fields('p',[['Logline','logline'],['Sinopse','synopsis','area'],['Argumento','argument','area']])+'<h2>Escaleta</h2>'+p.scenes.map((x,i)=>field((i+1)+' · '+esc(x.name),'p.scenes.'+i,'beat')+B('Escrever cena','pick('+i+');go(3)','ghost',3)).join('')),list())}
-function pages(){body(R(B('Imprimir / PDF','print()')+B('Fountain','fountain()')+B('Editar cena','go(3)'))+'<div id=pages></div>');let lines=[],n=0
+function pages(){body(R(B('Fountain','fountain()')+B('Editar cena','go(3)'))+'<div id=pages></div>');let lines=[],n=0
 function next(){lines.push([]);n=0}next()
 function put(k,t){let w=[60,32,36,26,54,60,60][k],gap=[0,1,4,5,6].includes(k)?1:0;if(n+gap+(k===6?4:k===1?3:1)>55)next();if(gap&&n){lines.at(-1).push('');n++}for(let para of t.split('\n')){while(para.length){let cut=para.length<=w?w:para.lastIndexOf(' ',w);if(cut<1)cut=w;if(n>=55)next();let v=para.slice(0,cut);lines.at(-1).push('<span class="line'+k+'">'+esc(v)+'</span>');para=para.slice(cut).trimStart();n++}}}
 p.scenes.forEach((x,i)=>{put(6,(i+1)+'. '+x.slug.toUpperCase());if(x.blocks)x.blocks.forEach(b=>put(b.k,b.t));else x.script.split('\n').forEach(t=>put(/^\s{14}/.test(t)?1:/^\s{5}/.test(t)?2:0,t.trim()))})
@@ -4049,7 +4061,7 @@ function customView(){let i=page-26,x=p.custom[i],a='p.custom.'+i;body('<br>'+R(
 function openLinked(i){si=Math.max(0,p.scenes.findIndex(y=>y.id===p.custom[i].sceneId));go(game()?6:3)}
 function customCheck(i){ask('Adicionar item',name=>{p.custom[i].checks.push({name});draw()})}
 function projects(which=0){if(!Object.keys(db).length)which=1;inHub=true;window.scrollTo(0,0);dispose();dispose=()=>{};$('dialog').close();$('aside').innerHTML=brand8()+B('Meus projetos','projects()','',12)+B('Criar projeto','projects(1)','ghost',13)+B('Abrir JSON','importP()','ghost',12)+(db[p.id]?B('Voltar ao projeto','go(0)','ghost',16):'')
-$('header').innerHTML=B('',"$('aside').classList.toggle('open')",'mobile',15)+'<b>Estúdio</b>'+(db[p.id]?right(B('Voltar · '+esc(p.name),'go(0)','ghost',16)):'')
+$('header').innerHTML=sidebar12()+'<b>Estúdio</b>'+(db[p.id]?right(B('Voltar · '+esc(p.name),'go(0)','ghost',16)):'')
 $('article').innerHTML='<div class=hub><h1>Projetos</h1><p class=dim>Espaço Diretor · Criado por Caio de Freitas Ortega</p><div class=folders>'+['Meus projetos','Criar projeto','Colaborações'].map((n,i)=>B(icon(12)+'<b>'+n+'</b>','projects('+i+')',which===i?'folder current':'folder')).join('')+'</div>'+(which===1?C('<h2>Novo projeto</h2><label>Nome<input id=projName maxlength=90 placeholder="Nome da produção"></label><label>Tipo de produção<select id=projKind onchange="kindInfo()">'+opt(kinds,0)+'</select></label>'+mailSetup11()+'<p id=kindInfo class=dim></p><br>'+P('Criar e abrir','create5()')):R((which===2?'<h2>Colaborações recebidas</h2>':'<h2>Meus projetos</h2>')+right(B('Importar JSON','importP()','',12)))+'<div class=cols>'+Object.values(db).map((q,i)=>{if(!!q.packet8!==(which===2))return '';let done=q.tasks.filter(t=>t.state===2).length;return C('<small>'+esc(q.type)+'</small><h2>'+esc(q.name)+'</h2><p>'+q.scenes.length+' cenas / levels · '+done+'/'+q.tasks.length+' metas</p><div class=bar><i style="width:'+100*done/Math.max(q.tasks.length,1)+'%"></i></div>'+R(B('Abrir','use(Object.values(db)['+i+'])','primary',16)+B('Editar','editProject('+i+')')+B('Duplicar','cloneProject('+i+')','ghost')+B('Excluir','eraseProject('+i+')','ghost danger')))}).join('')+'</div>')+'</div>';if(which===1)kindInfo()}
 function kindInfo(){$('#kindInfo').textContent=defaults(kinds[+$('#projKind').value]).map(i=>i===6&&+$('#projKind').value===0?'Levels':tabs[i]).join(' · ')}
 function create5(){let n=$('#projName').value.trim(),t=kinds[+$('#projKind').value];if(!n)return msg('Digite o nome do projeto.');let q=project(n,t);if(!setup11(q))return;if(t==='Jogo')q.scenes[0].name='Level 01';use(q)}
@@ -4068,11 +4080,30 @@ function setup11(q){
  if(web11&&(!email11||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(web11)||token11.length<20)){msg('Informe e-mail, URL /exec do Apps Script e código exclusivo com pelo menos 20 caracteres.');return false}
  Object.assign(q,{email11,web11,token11});return true
 }
-function deliver11(str,author){
+let narrow12=matchMedia('(max-width:780px)')
+try{document.body.classList.toggle('fold12',localStorage.edFold==='1')}catch{}
+function sidebar12(){
+ let on=narrow12.matches?$('aside').classList.contains('open'):!document.body.classList.contains('fold12')
+ let t=on?'Ocultar abas':'Mostrar abas'
+ return '<button class="mobile side12" aria-expanded="'+on+'" aria-label="'+t+'" title="'+t+'" onclick="flip12()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16 '+(on?'M16 9l-3 3 3 3':'M14 9l3 3-3 3')+'"/></svg></button>'
+}
+function update12(){let b=$('.side12');if(b)b.outerHTML=sidebar12()}
+function flip12(){
+ if(narrow12.matches)$('aside').classList.toggle('open')
+ else{let x=document.body.classList.toggle('fold12');try{localStorage.edFold=x?'1':'0'}catch{}}
+ update12();window.dispatchEvent(new Event('resize'))
+}
+function menu12(){return '<details class="more12 noprint"><summary title="Mais opções" aria-label="Mais opções">•••</summary><div><small>EXPORTAR</small>'+B('PDF','close12();export11(false)','ghost',14)+B('Word / Docs (.docx)','close12();export11(true)','ghost',14)+'</div></details>'}
+function close12(){let m=$('.more12');if(m)m.open=false}
+narrow12.addEventListener('change',update12)
+document.addEventListener('click',e=>{if(!e.target.closest('.more12'))close12();if(narrow12.matches&&!e.target.closest('.side12'))update12()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close12();if(narrow12.matches&&$('aside').classList.contains('open'))flip12()}})
+
+function deliver11(str,author,automatic=false){
  let a=p.packet8.mail11||{},email=a.email11||''
  if(!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email))return msg('E-mail indisponível. Use Baixar pacote JSON.')
  let direct=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(a.web11)&&a.token11
- if(direct&&new Blob([str]).size<=12000000){
+ if(automatic&&direct&&new Blob([str]).size<=12000000){
  if(!confirm('Enviar o JSON para '+email+' pelo aplicativo Google configurado pelo responsável? Confira o resultado na nova aba.'))return
  let form=document.createElement('form');form.target='_blank';form.rel='noopener';form.method='post';form.action=a.web11
  for(let [name,value] of Object.entries({pacote:str,codigo:a.token11,email})){let el=document.createElement('input');el.type='hidden';el.name=name;el.value=value;form.append(el)}
@@ -4080,7 +4111,10 @@ function deliver11(str,author){
  }
  let name='Retorno - '+author+'.json'
  download(str,name)
- modal('Concluir por e-mail','<p>'+ (direct?'Pacote acima de 12 MB. ':'')+'O JSON foi baixado. Anexe <b>'+esc(name)+'</b> ao e-mail para '+esc(email)+' e confirme o envio.</p><br><a class=mint href="mailto:'+encodeURIComponent(email).replace('%40','@')+'?subject='+encodeURIComponent('Devolução · '+p.name)+'&body='+encodeURIComponent('Olá! Segue minha devolução de '+p.name+'.\n\n'+author)+'">Abrir e-mail preenchido ↗</a>')
+ let gmail=new URL('https://mail.google.com/mail/')
+ gmail.search=new URLSearchParams({view:'cm',fs:'1',to:email,su:'Devolução · '+p.name,body:'Olá! Segue minha devolução de '+p.name+'.\n\n'+author})
+ modal('Concluir no Gmail','<p>'+ (automatic&&direct?'Pacote acima de 12 MB. ':'')+'O JSON foi baixado. Anexe <b>'+esc(name)+'</b> à mensagem para '+esc(email)+' antes de enviar.</p><br><a target="_blank" rel="noopener noreferrer" class=mint href="'+esc(gmail.href)+'">Abrir Gmail ↗</a>')
+ window.open(gmail.href,'_blank','noopener,noreferrer')
 }
 function comments11(){
  let author=p.packet8?.recipient10?.name||p.author11||''
@@ -4603,7 +4637,7 @@ function rows8(q,ns,only){
 }
 function share8(i=-1){
  let back=p.packet8,ns=[...new Set([...available8(),page])].filter(Boolean)
- modal(back?'Devolver alterações':'Enviar abas',recipient10(i,back)+(back?'<p>Marque todas as abas que editou. Devolver para '+esc(back.mail11?.email11||'o responsável pelo projeto')+'</p>':'<p>Comentários acompanha o envio sem o histórico privado. '+(p.email11?'Retorno para '+esc(p.email11):'Cadastre seu e-mail em Projetos → Editar para receber por e-mail.')+'</p>')+'<p class=dim>A OD inclui todas as diárias, os planos escolhidos e a equipe convocada. Inclui nomes das cenas e, nas metas, nomes dos responsáveis. Equipe inclui contatos. Vetor e Motion usam a mesma arte, Decupagem e Storyboard compartilham planos, Objetos inclui as peças dos levels.</p><div class=choices8>'+ns.map(n=>'<label><input type=checkbox data-tab8="'+n+'" '+(n===10001?'checked disabled':n===(i>=0?1:page||1)?'checked':'')+'> '+esc(label5(n))+'</label>').join('')+'</div>'+(i>=0?'<p>Somente a meta selecionada · '+esc(p.tasks[i].name)+'</p>':'')+'<p class=dim>Som inclui os anexos. Vídeos, documentos e demais mídias locais precisam ser enviados separadamente. Qualquer pessoa com o link pode ler esta cópia.</p><br>'+R((back?.mail11?.email11?B('Devolver por e-mail','send8('+i+',false,true)','primary',16):'')+B('Baixar pacote JSON','send8('+i+',false)','primary',14)+B('Copiar link','send8('+i+',true)')+B('Receber JSON','importP()','',12)))
+ modal(back?'Devolver alterações':'Enviar abas',recipient10(i,back)+(back?'<p>Marque todas as abas que editou. Devolver para '+esc(back.mail11?.email11||'o responsável pelo projeto')+'</p>':'<p>Comentários acompanha o envio sem o histórico privado. '+(p.email11?'Retorno para '+esc(p.email11):'Cadastre seu e-mail em Projetos → Editar para receber por e-mail.')+'</p>')+'<p class=dim>A OD inclui todas as diárias, os planos escolhidos e a equipe convocada. Inclui nomes das cenas e, nas metas, nomes dos responsáveis. Equipe inclui contatos. Vetor e Motion usam a mesma arte, Decupagem e Storyboard compartilham planos, Objetos inclui as peças dos levels.</p><div class=choices8>'+ns.map(n=>'<label><input type=checkbox data-tab8="'+n+'" '+(n===10001?'checked disabled':n===(i>=0?1:page||1)?'checked':'')+'> '+esc(label5(n))+'</label>').join('')+'</div>'+(i>=0?'<p>Somente a meta selecionada · '+esc(p.tasks[i].name)+'</p>':'')+'<p class=dim>Som inclui os anexos. Vídeos, documentos e demais mídias locais precisam ser enviados separadamente. Qualquer pessoa com o link pode ler esta cópia.</p><br>'+R((back?.mail11?.email11?B('Devolver pelo Gmail','send8('+i+',false,true)','primary',16)+(back.mail11.web11&&back.mail11.token11?B('Enviar via Apps Script','send8('+i+',false,2)'):''):'')+B('Baixar pacote JSON','send8('+i+',false)','primary',14)+B('Copiar link','send8('+i+',true)')+B('Receber JSON','importP()','',12)))
 }
 async function send8(i,url,mail=false){
  try{
@@ -4618,7 +4652,7 @@ async function send8(i,url,mail=false){
  let f=await storage(a.id);if(!f)throw Error('Arquivo ausente · '+a.name)
  pack.files[a.id]=await new Promise((ok,no)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(f)})}
  let str=JSON.stringify(pack)
- if(mail&&b)return deliver11(str,recipient.name);if(!url)return download(str,p.name+(b?' - retorno':' - abas')+(recipient?.name?' - '+recipient.name.replace(/[\\/:*?"<>|]/g,'_'):'')+'.json')
+ if(mail&&b)return deliver11(str,recipient.name,mail===2);if(!url)return download(str,p.name+(b?' - retorno':' - abas')+(recipient?.name?' - '+recipient.name.replace(/[\\/:*?"<>|]/g,'_'):'')+'.json')
  if(!/^https?:$/.test(location.protocol))throw Error('O link precisa do site hospedado. Neste computador use o pacote JSON.')
  if(str.length>2000000)throw Error("Use o pacote JSON.");let data=fflate.zlibSync(fflate.strToU8(str));if(data.length>4300)throw Error('Conteúdo grande para link. Use o pacote JSON.')
  let link=location.origin+location.pathname+'#ed='+btoa(String.fromCharCode(...data));link8={task:only,url:link};copy8(link)
