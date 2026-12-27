@@ -4071,14 +4071,46 @@ function cloneProject(i){let q=structuredClone(Object.values(db)[i]);q.id=uid();
 const cinema11=[['concept','Premissa e proposta'],['audience11','Formato, duração e público'],['arc11','Sinopse, estrutura e arcos dramáticos'],['universe','Universo, época e regras'],['mechanics','Conflitos e progressão narrativa'],['visual11','Fotografia, enquadramento e cor'],['aesthetic','Direção de arte e som'],['edit11','Montagem, ritmo e referências'],['plan11','Produção, orçamento e entregas']]
 const game11=[['concept','Visão do jogo e experiência desejada'],['audience11','Gênero, público e plataformas'],['loop11','Ciclo principal · ação, desafio e recompensa'],['mechanics','Mecânicas, controles e regras'],['progress11','Progressão, economia e balanceamento'],['universe','Mundo, narrativa e personagens'],['arc11','Levels, objetivos e condições de vitória'],['interface11','HUD, feedback e acessibilidade'],['aesthetic','Direção de arte e áudio'],['plan11','Tecnologia, protótipo, testes e marcos']]
 function bible(){let f=game()?game11:cinema11;grid(C(f.map(([k,t],i)=>'<details '+(i<2?'open':'')+' class=line><summary>'+String(i+1).padStart(2,'0')+' · '+t+'</summary>'+field('Notas','p',k,'area')+'</details>').join('')),C('<h2>Referências</h2>'+[23,13,14,6,25,3].filter(n=>available8().includes(n)).map(n=>B(esc(label5(n)),'go('+n+')','scene',16)).join('')+'<h3>Personagens</h3>'+p.cast.map(x=>'<p>'+esc(x.name)+' · '+esc(x.personality)+'</p>').join('')+'<h3>'+ (game()?'Levels':'Cenas')+'</h3>'+p.scenes.map(x=>'<p>'+esc(x.name)+'</p>').join('')))}
+
+function phone13(value){
+ let n=String(value||'').replace(/\D/g,'').replace(/^00/,'')
+ return !/^\s*(?:\+|00)/.test(value||'')&&(n.length===10||n.length===11)?'55'+n:n
+}
+function whatsapp13(str,author){
+ let phone=phone13(p.packet8.mail11?.phone13),name='Retorno - '+author.replace(/[\\/:*?"<>|]/g,'_')+'.json'
+ let file=new File([str],name,{type:'application/json'}),can=false,link=''
+ try{can=!!(navigator.share&&navigator.canShare?.({files:[file]}))}catch{}
+ if(/^https?:$/.test(location.protocol)&&file.size<16000){
+ let bytes=fflate.zlibSync(fflate.strToU8(str))
+ if(bytes.length<1150)link=location.origin+location.pathname+'#ed='+btoa(String.fromCharCode(...bytes))
+ }
+ let message='Olá! Aqui é '+author+'. Segue a devolução de *'+p.name.replace(/ · colaboração$/,'')+'*.'
+ modal('Devolver pelo WhatsApp','<label>WhatsApp do responsável<input type=tel id=waPhone13 placeholder="Escolher conversa no WhatsApp" value="'+esc(phone?"+"+phone:"")+'"></label><label>Mensagem<textarea id=waText13 rows=3>'+esc(message)+'</textarea></label>'+(link?'<label class=crew><input type=checkbox id=waLink13 checked> Incluir link com as alterações</label><small>Quem tiver o link pode ler a devolução. Com o link, você não precisa anexar o JSON.</small>':'')+'<br><p id=waHint13></p><br>'+R('<button class=primary id=waGo13>Abrir WhatsApp ↗</button><button id=waSave13>Baixar JSON</button>')+(can?'<br><button id=waNative13>Compartilhar arquivo…</button><p class=dim>Escolha WhatsApp e a conversa no menu do dispositivo.</p>':''))
+ let toggle=$('#waLink13'),save=()=>download(file,name,'application/json')
+ let hint=()=>$('#waHint13').textContent=toggle?.checked?'O responsável abre o link no navegador do projeto original e revisa as alterações.':'Ao abrir o WhatsApp, o JSON será baixado. Anexe o arquivo como Documento e confirme o envio.'
+ hint();if(toggle)toggle.onchange=hint
+ $('#waSave13').onclick=save
+ $('#waGo13').onclick=()=>{
+ let n=phone13($('#waPhone13').value)
+ if(n&&!/^[1-9]\d{7,14}$/.test(n))return msg('Confira o número com DDI e DDD.')
+ let text=$('#waText13').value
+ if(toggle?.checked)text+='\n\nAbra para revisar e incorporar:\n'+link
+ else save()
+ window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer')
+ }
+ if(can)$('#waNative13').onclick=async()=>{try{await navigator.share({files:[file],text:$('#waText13').value})}catch(e){if(e.name!=='AbortError')msg('Use Baixar JSON e anexe o documento no WhatsApp.')}}
+}
+
+
+
 function mailSetup11(q={}){
- return '<label>E-mail para receber devoluções<input type=email id=email11 placeholder="seu@email.com" value="'+esc(q.email11)+'"></label><details><summary>Envio direto · Google Apps Script</summary><label>URL do aplicativo web<input id=web11 value="'+esc(q.web11)+'"></label><label>Código de recebimento<input id=token11 value="'+esc(q.token11)+'"></label><small>Opcional. Configure o arquivo Receber.gs do pacote completo. O endereço e o código de recebimento acompanham as cópias enviadas. Use um código exclusivo, nunca uma senha.</small></details>'
+ return '<label>E-mail para receber devoluções<input type=email id=email11 placeholder="seu@email.com" value="'+esc(q.email11)+'"></label><label>WhatsApp para devoluções (opcional)<input id=phone13 type=tel placeholder="+55 DDD número" value="'+esc(q.phone13)+'"></label><small>O número acompanha os pacotes enviados. Sem número, a pessoa escolhe a conversa.</small><details><summary>Envio direto · Google Apps Script</summary><label>URL do aplicativo web<input id=web11 value="'+esc(q.web11)+'"></label><label>Código de recebimento<input id=token11 value="'+esc(q.token11)+'"></label><small>Opcional. Configure o arquivo Receber.gs do pacote completo. O endereço e o código de recebimento acompanham as cópias enviadas. Use um código exclusivo, nunca uma senha.</small></details>'
 }
 function setup11(q){
  let email11=$('#email11').value.trim(),web11=$('#web11').value.trim(),token11=$('#token11').value.trim()
  if(!$('#email11').reportValidity())return false
  if(web11&&(!email11||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(web11)||token11.length<20)){msg('Informe e-mail, URL /exec do Apps Script e código exclusivo com pelo menos 20 caracteres.');return false}
- Object.assign(q,{email11,web11,token11});return true
+ let phone=phone13($('#phone13').value);if(phone&&!/^[1-9]\d{7,14}$/.test(phone)){msg('Confira o WhatsApp com DDI e DDD.');return false}Object.assign(q,{email11,web11,token11,phone13:phone?"+"+phone:""});return true
 }
 let narrow12=matchMedia('(max-width:780px)')
 try{document.body.classList.toggle('fold12',localStorage.edFold==='1')}catch{}
@@ -4637,7 +4669,7 @@ function rows8(q,ns,only){
 }
 function share8(i=-1){
  let back=p.packet8,ns=[...new Set([...available8(),page])].filter(Boolean)
- modal(back?'Devolver alterações':'Enviar abas',recipient10(i,back)+(back?'<p>Marque todas as abas que editou. Devolver para '+esc(back.mail11?.email11||'o responsável pelo projeto')+'</p>':'<p>Comentários acompanha o envio sem o histórico privado. '+(p.email11?'Retorno para '+esc(p.email11):'Cadastre seu e-mail em Projetos → Editar para receber por e-mail.')+'</p>')+'<p class=dim>A OD inclui todas as diárias, os planos escolhidos e a equipe convocada. Inclui nomes das cenas e, nas metas, nomes dos responsáveis. Equipe inclui contatos. Vetor e Motion usam a mesma arte, Decupagem e Storyboard compartilham planos, Objetos inclui as peças dos levels.</p><div class=choices8>'+ns.map(n=>'<label><input type=checkbox data-tab8="'+n+'" '+(n===10001?'checked disabled':n===(i>=0?1:page||1)?'checked':'')+'> '+esc(label5(n))+'</label>').join('')+'</div>'+(i>=0?'<p>Somente a meta selecionada · '+esc(p.tasks[i].name)+'</p>':'')+'<p class=dim>Som inclui os anexos. Vídeos, documentos e demais mídias locais precisam ser enviados separadamente. Qualquer pessoa com o link pode ler esta cópia.</p><br>'+R((back?.mail11?.email11?B('Devolver pelo Gmail','send8('+i+',false,true)','primary',16)+(back.mail11.web11&&back.mail11.token11?B('Enviar via Apps Script','send8('+i+',false,2)'):''):'')+B('Baixar pacote JSON','send8('+i+',false)','primary',14)+B('Copiar link','send8('+i+',true)')+B('Receber JSON','importP()','',12)))
+ modal(back?'Devolver alterações':'Enviar abas',recipient10(i,back)+(back?'<p>Marque todas as abas que editou. Devolver para '+esc(back.mail11?.email11||'o responsável pelo projeto')+'</p>':'<p>Comentários acompanha o envio sem o histórico privado. '+(p.email11?'Retorno para '+esc(p.email11):'Cadastre seu e-mail em Projetos → Editar para receber por e-mail.')+'</p>')+'<p class=dim>A OD inclui todas as diárias, os planos escolhidos e a equipe convocada. Inclui nomes das cenas e, nas metas, nomes dos responsáveis. Equipe inclui contatos. Vetor e Motion usam a mesma arte, Decupagem e Storyboard compartilham planos, Objetos inclui as peças dos levels.</p><div class=choices8>'+ns.map(n=>'<label><input type=checkbox data-tab8="'+n+'" '+(n===10001?'checked disabled':n===(i>=0?1:page||1)?'checked':'')+'> '+esc(label5(n))+'</label>').join('')+'</div>'+(i>=0?'<p>Somente a meta selecionada · '+esc(p.tasks[i].name)+'</p>':'')+'<p class=dim>Som inclui os anexos. Vídeos, documentos e demais mídias locais precisam ser enviados separadamente. Qualquer pessoa com o link pode ler esta cópia.</p><br>'+R((back?B('Devolver pelo WhatsApp','send8('+i+',false,3)','primary'): '')+(back?.mail11?.email11?B('Devolver pelo Gmail','send8('+i+',false,true)','primary',16)+(back.mail11.web11&&back.mail11.token11?B('Enviar via Apps Script','send8('+i+',false,2)'):''):'')+B('Baixar pacote JSON','send8('+i+',false)','primary',14)+B('Copiar link','send8('+i+',true)')+B('Receber JSON','importP()','',12)))
 }
 async function send8(i,url,mail=false){
  try{
@@ -4646,13 +4678,13 @@ async function send8(i,url,mail=false){
  if(ns.some(n=>[3,16].includes(n)))for(let sc of p.scenes)sc.blocks??=parseBlocks(sc);let b=p.packet8,only=p.tasks[i]?.id||b?.only,rows=rows8(p,ns,only)
  let recipient=person10(b);if(b&&recipient.name==='Sem identificação')return msg('Informe seu nome para devolver.');prepare10(rows);if(b){rows=unwrap10(delta10(wrap10(rows),b));rows=rows.filter(r=>r.k!=='script'||!p.scenes.find(s=>s.id===r.sc)?.blocks)}else ensure10(rows)
  if(!rows.length)return msg('Nenhuma alteração para devolver.')
- let ids=new Set(rows.flatMap(r=>r.k==='days9'?r.v.flatMap(d=>d.crew):r.k==='tasks'?r.v.owners:[])),pack={format:b?'ED2':'ED1',mail11:b?undefined:{email11:p.email11,web11:p.web11,token11:p.token11},destinatario:b?b.recipient10:recipient,autor:b?recipient.name:undefined,root:b?.root||p.id,back:!!b,name:p.name,type:p.type,ns,only,scenes:p.scenes.map(({id,name})=>({id,name})),owners:p.people.filter(x=>ids.has(x.id)).map(({id,name,role})=>({id,name,role:ns.includes(5)?role:''})),rows,files:{}}
+ let ids=new Set(rows.flatMap(r=>r.k==='days9'?r.v.flatMap(d=>d.crew):r.k==='tasks'?r.v.owners:[])),pack={format:b?'ED2':'ED1',mail11:b?undefined:{phone13:p.phone13,email11:p.email11,web11:p.web11,token11:p.token11},destinatario:b?b.recipient10:recipient,autor:b?recipient.name:undefined,root:b?.root||p.id,back:!!b,name:p.name,type:p.type,ns,only,scenes:p.scenes.map(({id,name})=>({id,name})),owners:p.people.filter(x=>ids.has(x.id)).map(({id,name,role})=>({id,name,role:ns.includes(5)?role:''})),rows,files:{}}
  for(let r of rows)if(r.k==='files8')for(let a of r.v||[]){
  if(url)throw Error('Com anexos, use Baixar pacote JSON.')
  let f=await storage(a.id);if(!f)throw Error('Arquivo ausente · '+a.name)
  pack.files[a.id]=await new Promise((ok,no)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(f)})}
  let str=JSON.stringify(pack)
- if(mail&&b)return deliver11(str,recipient.name,mail===2);if(!url)return download(str,p.name+(b?' - retorno':' - abas')+(recipient?.name?' - '+recipient.name.replace(/[\\/:*?"<>|]/g,'_'):'')+'.json')
+ if(mail===3&&b)return whatsapp13(str,recipient.name);if(mail&&b)return deliver11(str,recipient.name,mail===2);if(!url)return download(str,p.name+(b?' - retorno':' - abas')+(recipient?.name?' - '+recipient.name.replace(/[\\/:*?"<>|]/g,'_'):'')+'.json')
  if(!/^https?:$/.test(location.protocol))throw Error('O link precisa do site hospedado. Neste computador use o pacote JSON.')
  if(str.length>2000000)throw Error("Use o pacote JSON.");let data=fflate.zlibSync(fflate.strToU8(str));if(data.length>4300)throw Error('Conteúdo grande para link. Use o pacote JSON.')
  let link=location.origin+location.pathname+'#ed='+btoa(String.fromCharCode(...data));link8={task:only,url:link};copy8(link)
@@ -4677,7 +4709,7 @@ function receive8(a){
  let orig=a.back&&Object.hasOwn(db,a.root)?db[a.root]:null
  if(a.back&&!orig)return msg('Abra o retorno no navegador do projeto original.')
  let currentRows=orig?rows8(orig,a.ns,a.only):[];for(let r of currentRows)if(r.k==='feedback11')r.v=orig.feedback11||[];let old=new Map(currentRows.map(r=>[r.key,hash8(r.v)])),values10=new Map(currentRows.map(r=>[r.key,r.v]));if(orig){for(let r of currentRows)if(r.k==='custom')values10.set(r.key,orig.custom.find(x=>x.id===r.id));for(let x of orig.custom)values10.set(JSON.stringify(['custom','',x.id]),x);a.rows=review10(a.rows,values10)}
- modal(a.back?'Revisar retorno':'Abrir cópia de trabalho','<h3>'+esc(a.name)+'</h3><p class=mint>'+esc(a.back?'Devolvido por '+(a.autor||'Pessoa não identificada'):a.destinatario?.name?'Para '+a.destinatario.name:'')+'</p><p>'+a.ns.map(n=>esc(n===10000?'Som':n===10001?'Comentários':n===10002?'Comparar animação':n===24?(/jogo|game/i.test(a.type)?'GDD':'Bíblia audiovisual'):tabs[n]||'Personalizada')).join(' · ')+'</p><p class=dim>Abra somente pacotes de confiança. '+(orig?'Novos itens são adicionados. Apenas os campos alterados serão atualizados. Conflitos ficam desmarcados. Para resolver um conflito, escolha como combinar e marque o item. Sem menu, marcar usa o recebido.':'1. Clique em Criar cópia e trabalhe nas abas recebidas.<br>2. Registre suas observações em Comentários.<br>3. Em Devolver, selecione as abas alteradas, confira seu nome e envie o retorno. Reabra a cópia em Projetos → Colaborações.')+'</p>'+(orig?'<div class=choices8>'+a.rows.map((r,i)=>{return preview10(r,i,old,a,values10)}).join('')+'</div>':'<br>')+'<button id=receive8 class=primary>'+(orig?'Incorporar seleção':'Criar cópia')+'</button>')
+ modal(a.back?'Revisar retorno':'Abrir cópia de trabalho','<h3>'+esc(a.name)+'</h3><p class=mint>'+esc(a.back?'Devolvido por '+(a.autor||'Pessoa não identificada'):a.destinatario?.name?'Para '+a.destinatario.name:'')+'</p><p>'+a.ns.map(n=>esc(n===10000?'Som':n===10001?'Comentários':n===10002?'Comparar animação':n===24?(/jogo|game/i.test(a.type)?'GDD':'Bíblia audiovisual'):tabs[n]||'Personalizada')).join(' · ')+'</p><p class=dim>Abra somente pacotes de confiança. '+(orig?'Novos itens são adicionados. Apenas os campos alterados serão atualizados. Conflitos ficam desmarcados. Para resolver um conflito, escolha como combinar e marque o item. Sem menu, marcar usa o recebido.':'1. Clique em Criar cópia e trabalhe nas abas recebidas.<br>2. Registre suas observações em Comentários.<br>3. Em Devolver, selecione as abas alteradas, confira seu nome e envie o retorno pelo WhatsApp, por e-mail ou por arquivo. Reabra a cópia em Projetos → Colaborações.')+'</p>'+(orig?'<div class=choices8>'+a.rows.map((r,i)=>{return preview10(r,i,old,a,values10)}).join('')+'</div>':'<br>')+'<button id=receive8 class=primary>'+(orig?'Incorporar seleção':'Criar cópia')+'</button>')
  document.querySelectorAll('[data-decision10]').forEach(el=>el.onchange=()=>{if(el.value!=='keep')document.querySelector('[data-merge="'+el.dataset.decision10.split('-')[0]+'"]').checked=true});$('#receive8').onclick=async()=>{try{
  let rows=orig?[...document.querySelectorAll('[data-merge]:checked')].map(x=>resolve10(a.rows[x.dataset.merge],x.dataset.merge,values10)):a.rows
  if(!rows.length)return msg('Escolha alterações.')
