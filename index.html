@@ -164,6 +164,29 @@ article>.row .more12{margin-left:0}
 #world .compact16 b{background:#1c2028;color:white;padding:4px 10px;border-radius:12px}
 @media(max-width:1020px){.plan16{grid-template-columns:1fr}}
 
+
+#monitor16 canvas{cursor:grab;touch-action:none}
+#monitor16 canvas:active{cursor:grabbing}
+#tools17{gap:5px}
+.lens17{flex:1;min-width:145px;margin:0}
+.dial17{display:flex;align-items:center;gap:18px;padding:14px 10px;margin:12px 0;background:color-mix(in srgb,var(--m) 5%,transparent);border-radius:15px}
+.dial17>button{flex:none;position:relative;width:84px;height:84px;border-radius:50%;background:repeating-conic-gradient(#91a0b5 0deg 1deg,transparent 1deg 15deg);border:1px solid var(--l);touch-action:none;cursor:grab}
+.dial17>button:before{content:"";position:absolute;inset:7px;background:var(--s);border-radius:50%;box-shadow:inset 0 0 0 1px var(--l)}
+.dial17>button:after{content:"";position:absolute;width:4px;height:34px;border-radius:6px;background:var(--m);top:7px;left:39px;transform-origin:50% 34px;transform:rotate(var(--rot,0deg));box-shadow:0 0 9px var(--m)}
+.dial17 .row{gap:4px;margin:4px 0}.dial17 .row button{padding:5px 9px}.dial17 output{font-variant-numeric:tabular-nums;font-size:13px}
+.levels17{margin-top:12px}.levels17 summary{font-weight:700;cursor:pointer}
+
+
+#monitor16{position:relative;isolation:isolate}
+.rings18{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:6;touch-action:none}
+.rings18 svg{display:block;width:100%;height:100%;overflow:visible}
+.rings18 path{fill:none;pointer-events:stroke;cursor:grab;touch-action:none}
+.rings18 path:first-child{stroke-width:3;filter:drop-shadow(0 0 2px #000)}
+.rings18 text{fill:currentColor;font:bold 15px Arial;stroke:#131820;stroke-width:4;paint-order:stroke;pointer-events:all;cursor:grab}
+.rings18 g:hover path:first-child,.rings18 g.on18 path:first-child{stroke-width:5;filter:drop-shadow(0 0 5px currentColor)}
+.rings18 output{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);border-radius:6px;padding:4px 8px;white-space:nowrap;background:#111821;color:white}
+.scope18{margin:12px 0;padding:10px;border:1px solid var(--l);border-radius:10px}.scope18 summary{cursor:pointer;font-weight:600}
+
 </style><aside></aside><main><header></header><article></article></main><dialog></dialog><div id=toast hidden></div>
 <script>/*MIT License
 
@@ -3733,7 +3756,7 @@ function removeAsset16(i){if(confirm('Remover este pedido e as suas entregas?'))
 function assets16(){let urls=[];dispose=()=>urls.forEach(u=>URL.revokeObjectURL(u));let token=dispose
  body('<br>'+R(P('Novo asset','addAsset16()')+B('Enviar assets','share8()','',2))+'<p class=dim>Monte o briefing e envie a aba. Imagens e arquivos seguem no pacote JSON. Para arquivos grandes, prefira o link do Drive.</p><div class=cols>'+p.art16.map((x,i)=>{
  let k='p.art16.'+i
- return C(field('Asset',k,'name')+'<label>Cena / level'+sel(p.scenes.map(y=>y.name),p.scenes.findIndex(y=>y.id===x.level),'p.art16['+i+'].level=p.scenes[+this.value].id;draw()')+'</label>'+field('Briefing visual',k,'brief','area')+R(B('Imagem','artRef16('+i+')','',13)+B('Usar arte vetorial','vectorRef16('+i+')')+(available8().includes(9)?B('Editar vetor','si=Math.max(0,p.scenes.findIndex(sc=>sc.id===p.art16['+i+'].level));go(9)'):''))+x.refs.map((r,j)=>pic(r.src)+del('p.art16['+i+'].refs',j)).join('')+'<hr><h3>Entrega</h3>'+R(field('URL do Drive ou da entrega',k,'url','url','updateURL16(this)')+'<div class=urlbox16>'+link16('Abrir',x.url)+'</div>')+field('Notas da entrega',k,'note')+P('Anexar arquivo ou imagem','assetFile16('+i+')')+p.assetFiles16.map((f,j)=>f.asset===x.id?'<div id=delivered16'+j+'></div>'+R(B(esc(f.name),'getFile("assetFiles16",'+j+')','',14)+del('p.assetFiles16',j)):'').join('')+B('Excluir pedido','removeAsset16('+i+')','ghost danger'))
+ return C(field('Asset',k,'name')+'<label>Cena / level'+sel(p.scenes.map(y=>y.name),p.scenes.findIndex(y=>y.id===x.level),'p.art16['+i+'].level=p.scenes[+this.value].id;draw()')+'</label>'+visibility18(x,1,i)+field('Briefing visual',k,'brief','area')+R(B('Imagem','artRef16('+i+')','',13)+B('Usar arte vetorial','vectorRef16('+i+')')+(available8().includes(9)?B('Editar vetor','si=Math.max(0,p.scenes.findIndex(sc=>sc.id===p.art16['+i+'].level));go(9)'):''))+x.refs.map((r,j)=>pic(r.src)+del('p.art16['+i+'].refs',j)).join('')+'<hr><h3>Entrega</h3>'+R(field('URL do Drive ou da entrega',k,'url','url','updateURL16(this)')+'<div class=urlbox16>'+link16('Abrir',x.url)+'</div>')+field('Notas da entrega',k,'note')+P('Anexar arquivo ou imagem','assetFile16('+i+')')+p.assetFiles16.map((f,j)=>f.asset===x.id?'<div id=delivered16'+j+'></div>'+R(B(esc(f.name),'getFile("assetFiles16",'+j+')','',14)+del('p.assetFiles16',j)):'').join('')+B('Excluir pedido','removeAsset16('+i+')','ghost danger'))
  }).join('')+'</div>')
  p.assetFiles16.forEach(async(f,i)=>{let b=await storage(f.id);if(dispose!==token||!b||!/^image\/(png|jpeg|webp|gif)$/.test(b.type))return;let el=$('#delivered16'+i);if(!el)return;let u=URL.createObjectURL(b);urls.push(u);let im=new Image();im.style='width:100%;max-height:260px;object-fit:contain';im.src=u;el.append(im)})
 }
@@ -3765,6 +3788,105 @@ function pinch16(el,start,move,stop){
  },true)
  }
 }
+
+
+
+let mode17=0,tool17='g',axis17=''
+function optics17(f){return '<label class=lens17>Lente · sensor full frame<select aria-label="Distância focal"><option value="">Personalizada</option>'+[12,16,18,24,28,35,40,50,65,85,100,135,200].map(mm=>'<option value="'+mm+'" '+(Math.abs(f-fov17(mm))<.015?'selected':'')+'>'+mm+' mm</option>').join('')+'</select></label>'}
+function fov17(mm){return 360/Math.PI*Math.atan(36*9/16/(2*mm))}
+function room17(x){
+ let lens=$('#body .lens17 select')
+ if(lens)lens.onchange=()=>{if(!lens.value)return;lensFov=fov17(+lens.value);if(shotRef)shotRef.lens=lens.value+" mm";lens.blur();let f=$('#fovValue');if(f){f.textContent=lensFov.toFixed(1)+'°';f.parentNode.querySelector('input').value=lensFov}refresh()}
+}
+
+function rings18(host,cam,position,apply,finish,active=''){
+ let old=host.querySelector('.rings18')
+ if(old)old.remove()
+ let T=THREE,rect=host.getBoundingClientRect(),center=position?new T.Vector3(position.x,position.y,position.z).project(cam):new T.Vector3()
+ let cx=(center.x+1)*rect.width/2,cy=(1-center.y)*rect.height/2
+ if(!isFinite(cx)||Math.abs(center.z)>1||cx<0||cy<0||cx>rect.width||cy>rect.height){cx=rect.width/2;cy=rect.height/2}
+ let size=Math.min(100,rect.width*.22,rect.height*.27),el=document.createElement('div')
+ el.className='rings18';el.style.left=cx+'px';el.style.top=cy+'px';el.style.width=el.style.height=size*2.5+'px'
+ host.append(el)
+ let axes=[new T.Vector3(1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,0,1)].map(v=>v.applyQuaternion(cam.quaternion.clone().invert()))
+ let basis=[]
+ let paths=axes.map((n,i)=>{
+ let a=axes[(i+1)%3],b=axes[(i+2)%3],u=a.clone(),v=b.clone()
+ if(Math.abs(n.z)<.14){let k=n.z<0?-.14:.14;u.addScaledVector(n,-k*a.z);v.addScaledVector(n,-k*b.z)}
+ basis.push([u.x,-u.y,v.x,-v.y])
+ let pts=Array.from({length:97},(_,j)=>{let t=j*Math.PI/48;return [(u.x*Math.cos(t)+v.x*Math.sin(t))*100,-(u.y*Math.cos(t)+v.y*Math.sin(t))*100]})
+ return '<g data-axis="'+('xyz'[i])+'" style="color:'+['#ff636b','#83ec72','#5caaff'][i]+'"><path d="M'+pts.join(' L')+'" stroke="currentColor"/><path d="M'+pts.join(' L')+'" stroke="transparent" stroke-width="14"/><text x="'+pts[14+i*14][0]+'" y="'+pts[14+i*14][1]+'">'+('XYZ'[i])+'</text></g>'
+ })
+ el.innerHTML='<svg viewBox="-125 -125 250 250"><circle r="112" fill="none" stroke="#ffffff66"/>'+paths.join('')+'</svg><output>R · XYZ</output>'
+ let groups=el.querySelectorAll('g')
+ function mark(i){groups.forEach((g,j)=>g.classList.toggle('on18',i===j))}
+ mark('xyz'.indexOf(active||'-'))
+ groups.forEach((g,i)=>{
+ g.onpointerdown=e=>{
+ e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);mark(i)
+ let [a,b,c,d]=basis[i],det=a*d-b*c,origin=el.getBoundingClientRect()
+ function angle(m){let x=m.clientX-origin.left-origin.width/2,y=m.clientY-origin.top-origin.height/2;return Math.atan2((a*y-b*x)/det,(d*x-c*y)/det)*180/Math.PI}
+ let last=angle(e),sum=0
+ g.onpointermove=m=>{let t=angle(m);sum+=(t-last+540)%360-180;last=t;let v=m.shiftKey?Math.round(sum/15)*15:Math.round(sum*10)/10;el.querySelector('output').textContent='XYZ'[i]+' '+v+'°';apply(i,v)}
+ g.onpointerup=g.onpointercancel=m=>{g.onpointermove=null;el.remove();finish(m.type==='pointercancel')}
+ }
+ })
+ return el
+}
+
+
+
+function blender18(name,duration,tracks,sample,plan,keys,fps){
+ let T=THREE,cam=new T.PerspectiveCamera(),follow=tracks.find(a=>a.id===plan.follow),end=1+Math.ceil(duration*fps),images=Object.create(null)
+ let output=tracks.map(a=>{
+ let track={name:a.name,kind:a.o?'mesh':a.light?'light':'cam',keys:[]}
+ if(a.o||a.light)track.color=new T.Color((a.o||a.light).color).toArray()
+ if(a.o){
+ let g=a.mesh.geometry
+ track.verts=Array.from(g.attributes.position.array);track.indices=g.index?Array.from(g.index.array):null
+ track.uv=g.attributes.uv?Array.from(g.attributes.uv.array,x=>x*(a.o.repeat||1)):null
+ let tex=p.textures.find(t=>t.id===a.o.tex)
+ if(tex?.src?.startsWith('data:image/')){track.tex=tex.id;images[tex.id]=tex.src}
+ }
+ track.keyed=!!keys(a).length;let animated=keys(a).length>1||a.id==='cam'&&follow&&keys(follow).length>1
+ let frames=new Set([1])
+ if(track.keyed&&!animated)frames=new Set([1+keys(a)[0].t*fps]);if(animated){for(let j=2;j<=end;j++)frames.add(j);for(let k of keys(a))frames.add(1+k.t*fps)}
+ for(let frame of [...frames].sort((a,b)=>a-b)){
+ let t=Math.min(duration,(frame-1)/fps),v=sample(a,t),rot=new T.Quaternion(),size=[1,1,1],value=0
+ if(a.id==='cam'){
+ let aim=follow?sample(follow,t):{x:v.tx,y:v.ty,z:v.tz}
+ cam.position.set(v.x,v.y,v.z);cam.lookAt(aim.x,aim.y,aim.z);cam.rotateZ(v.roll*Math.PI/180)
+ rot=cam.quaternion;value=36*9/32/Math.tan(Math.min(160,Math.max(4,v.fov))*Math.PI/360)
+ }else if(a.o){rot.setFromEuler(new T.Euler(v.rx*Math.PI/180,v.rot*Math.PI/180,v.rz*Math.PI/180));size=[v.w,v.h,v.d]}else value=v.power
+ track.keys.push([frame,[v.x,v.y,v.z],rot.toArray(),size,value])
+ }
+ return track
+ })
+ let payload=JSON.stringify({title:name,end,fps,images,tracks:output})
+ let script="import bpy, json, math, base64, tempfile, os\nfrom mathutils import Quaternion\ndata=json.loads(__PAYLOAD__)\nsc=bpy.data.scenes.new(data['title'])\nif bpy.context.window: bpy.context.window.scene=sc\nsc.unit_settings.system='METRIC'\nsc.render.fps=data['fps']\nsc.frame_start=1\nsc.frame_end=data['end']\nsc.render.resolution_x=1920\nsc.render.resolution_y=1080\nsc.render.resolution_percentage=100\nworld=bpy.data.worlds.new('Ambiente')\nworld.color=(0.18,0.21,0.27)\nsc.world=world\nbasis=Quaternion((1,0,0),math.pi/2)\nimages={}\ndef create(t):\n    name=t['name']\n    kind=t['kind']\n    if kind=='cam':\n        d=bpy.data.cameras.new(name)\n        d.sensor_fit='HORIZONTAL'\n        d.sensor_width=36\n        d.clip_start=.025\n        d.clip_end=5000\n    elif kind=='light':\n        d=bpy.data.lights.new(name,'POINT')\n        d.color=t['color']\n    else:\n        d=bpy.data.meshes.new(name)\n        v=t['verts']\n        verts=list(zip(v[0::3],v[1::3],v[2::3]))\n        ix=t['indices'] or list(range(len(verts)))\n        d.from_pydata(verts,[],list(zip(ix[0::3],ix[1::3],ix[2::3])))\n        d.update()\n        if t['uv']:\n            uv=d.uv_layers.new(name='UVMap')\n            for loop in d.loops:\n                i=loop.vertex_index*2\n                uv.data[loop.index].uv=t['uv'][i:i+2]\n        mat=bpy.data.materials.new(name)\n        mat.diffuse_color=(*t['color'],1)\n        mat.use_nodes=True\n        shader=next(n for n in mat.node_tree.nodes if n.type=='BSDF_PRINCIPLED')\n        shader.inputs['Base Color'].default_value=mat.diffuse_color\n        key=t.get('tex')\n        if key in data['images']:\n            if key not in images:\n                raw=data['images'][key]\n                with tempfile.NamedTemporaryFile(suffix='.img',delete=False) as tmp:\n                    tmp.write(base64.b64decode(raw.split(',',1)[1]))\n                try:\n                    image=bpy.data.images.load(tmp.name)\n                    image.pack()\n                    images[key]=image\n                finally:\n                    os.remove(tmp.name)\n            tex=mat.node_tree.nodes.new('ShaderNodeTexImage')\n            tex.image=images[key]\n            mat.node_tree.links.new(tex.outputs['Color'],shader.inputs['Base Color'])\n        d.materials.append(mat)\n    o=bpy.data.objects.new(name,d)\n    sc.collection.objects.link(o)\n    if kind=='cam': sc.camera=o\n    o.rotation_mode='QUATERNION'\n    last=None\n    for frame,pos,quat,scale,value in t['keys']:\n        o.location=(pos[0],-pos[2],pos[1])\n        q=basis @ Quaternion((quat[3],quat[0],quat[1],quat[2]))\n        if last is not None and last.dot(q)<0: q.negate()\n        last=q.copy()\n        o.rotation_quaternion=q\n        o.scale=scale\n        if kind=='cam': d.lens=value\n        if kind=='light': d.energy=value\n        if len(t['keys'])>1 or t.get('keyed'):\n            for path in ['location','rotation_quaternion','scale']:\n                o.keyframe_insert(data_path=path,frame=frame)\n            if kind!='mesh': d.keyframe_insert(data_path='lens' if kind=='cam' else 'energy',frame=frame)\nfor track in data['tracks']: create(track)\nsun=bpy.data.lights.new('Luz de apoio','SUN')\nsun.energy=1.7\no=bpy.data.objects.new('Luz de apoio',sun)\nsc.collection.objects.link(o)\no.rotation_euler=(.55,0,.55)\nsc.frame_set(1)\nif bpy.context.window:\n    for area in bpy.context.window.screen.areas:\n        if area.type=='VIEW_3D':\n            area.spaces.active.region_3d.view_perspective='CAMERA'\nprint('Espaço Diretor',sc.name,len(sc.objects),sc.frame_end)\n\n\n".replace('__PAYLOAD__',()=>JSON.stringify(payload))
+ download(script,name.replace(/[\\/:*?"<>|]/g,'_')+' - Blender.py','text/x-python;charset=utf-8')
+}
+function visibility18(x,kind,i){
+ if(p.packet8)return ''
+ let list=x.audience18
+ return '<details class="scope18" id="scope18'+kind+'-'+i+'"><summary>Quem pode receber · '+(!list?'Toda a equipe':list.length?list.map(id=>esc(p.people.find(y=>y.id===id)?.name||'Removido')).join(', '):'Só eu')+'</summary><small>O filtro vale para Enviar abas, incluindo anexos e entregas.</small>'+R(B('Todos','allow18('+kind+','+i+',-1)')+B('Só eu','allow18('+kind+','+i+',-2)'))+p.people.map((o,j)=>'<label class=crew><input type=checkbox '+(!list||list.includes(o.id)?'checked':'')+' onchange="allow18('+kind+','+i+','+j+',this.checked)"> '+esc(o.name)+'</label>').join('')+'</details>'
+}
+function allow18(kind,i,j,on){
+ let x=(kind?p.art16:p.scenes)[i]
+ if(j===-1)delete x.audience18
+ else if(j===-2)x.audience18=[]
+ else{let set=new Set(x.audience18||p.people.map(o=>o.id));if(on)set.add(p.people[j].id);else set.delete(p.people[j].id);x.audience18=[...set]}
+ save();let el=document.getElementById('scope18'+kind+'-'+i);if(el){el.outerHTML=visibility18(x,kind,i).replace('<details ','<details open ')}
+}
+function filter18(rows,person){
+ let ok=x=>x&&(!x.audience18||person&&x.audience18.includes(person.id)),ids=new Set(p.art16.filter(ok).map(x=>x.id))
+ return rows.filter(r=>!['brief8','files8'].includes(r.k)||ok(p.scenes.find(x=>x.id===r.sc))).map(r=>{
+ if(r.k==='art16')return {...r,v:r.v.filter(ok).map(({audience18,...v})=>v)}
+ if(r.k==='assetFiles16')return {...r,v:r.v.filter(x=>ids.has(x.asset))}
+ return r
+ })
+}
+
 
 
 function camera16(c){
@@ -3800,7 +3922,7 @@ function plan16(){
  const keys=x=>plan.keys.filter(y=>y.track===x.id).sort((a,b)=>a.t-b.t),sample=(x,t)=>sample16(keys(x),t,x.base,plan.curve)
  const names={x:'X',y:'Altura Y',z:'Z',tx:'Alvo X',ty:'Alvo Y',tz:'Alvo Z',fov:'FOV °',roll:'Rolagem °',rx:'Rot. X',rot:'Rot. Y',rz:'Rot. Z',w:'Largura',h:'Altura',d:'Profundidade',power:'Potência'}
  body('<br>'+R(levelSwitcher()+sel(['Cena completa',...s.shots.map((x,i)=>'P'+(i+1)+' · '+x.name)],s.shots.indexOf(shot)+1,'openPlan16(+this.value-1)')+B('Editar 3D','go(6)')+B('Decupagem','go(4)'))+
- '<div class=plan16><div>'+C(R('<h2>Monitor da câmera</h2>'+right('<button id=grab16>Enviar quadro ao storyboard</button>'))+'<div id=monitor16></div>'+R('<button class=primary id=play16>▶ Reproduzir</button><button id=zero16>Início</button><input type=number id=time16 min=0 step=.01><span>/</span><input type=number min=.05 step=.05 value="'+duration+'" id=length16> s')+'<div id=scrub16><input id=slider16 type=range step=.01 min=0 max="'+duration+'"><div id=marks16></div></div><small>Os diamantes indicam os quadros-chave da faixa selecionada.</small>')+C(R('<h2>Trajeto em planta</h2>'+right('<button id=fit16>Ajustar</button>'))+'<canvas width=900 height=350 id=map16></canvas><p class=dim>Arraste os pontos da trajetória para ajustar X e Z. A linha amarela mostra a direção da câmera.</p>')+'</div>'+
+ '<div class=plan16><div>'+C(R('<h2>Monitor da câmera</h2>'+right('<button id=grab16>Enviar quadro ao storyboard</button><button id=blend18>Blender ↗</button>'))+'<div id=monitor16></div>'+R('<button class=primary id=play16>▶ Reproduzir</button><button id=zero16>Início</button><input type=number id=time16 min=0 step=.01><span>/</span><input type=number min=.05 step=.05 value="'+duration+'" id=length16> s')+'<div id=scrub16><input id=slider16 type=range step=.01 min=0 max="'+duration+'"><div id=marks16></div></div><small>Os diamantes indicam os quadros-chave da faixa selecionada.</small>')+C(R('<h2>Trajeto em planta</h2>'+right('<button id=fit16>Ajustar</button>'))+'<canvas width=900 height=350 id=map16></canvas><p class=dim>Arraste os pontos da trajetória para ajustar X e Z. A linha amarela mostra a direção da câmera.</p>')+'</div>'+
  C('<h2>Animação</h2><label>Faixa'+sel(tracks.map(x=>x.name),tracks.indexOf(track),'target16=document.querySelector("#trackIds16").children[+this.value].value;draw()')+'</label><select hidden style="display:none" id=trackIds16>'+tracks.map(x=>'<option value="'+esc(x.id)+'"></option>').join('')+'</select><label>Interpolação'+sel(['Linear','Suave','Trajeto curvo'],plan.curve,'')+'</label><div class=fields16>'+Object.keys(track.base).map(k=>'<label>'+names[k]+'<input type=number step="'+(['fov','roll','rot','rx','rz'].includes(k)?1:.1)+'" data-v16="'+k+'"></label>').join('')+'</div>'+R('<button id=key16 class=primary>◆ Gravar quadro-chave</button><button id=del16>Excluir</button>')+'<div id=keylist16></div>'+(track===tracks[0]?'<hr><label>Apontar para'+sel(['Alvo manual',...tracks.slice(1).map(x=>x.name)],tracks.findIndex(x=>x.id===plan.follow)>0?tracks.findIndex(x=>x.id===plan.follow):0,'')+'</label><label>Movimento'+sel(['Dolly in','Dolly out','Zoom in','Zoom out','Pan direita','Pan esquerda','Tilt acima','Tilt abaixo','Travelling lateral','Órbita'],0,'')+'</label><button id=preset16>Aplicar movimento</button><p class=dim>Usa o enquadramento atual como início e cria a trajetória até o fim do plano.</p>':'')+'<small>Edite os valores e grave a pose antes de mudar de tempo. A cena 3D original é preservada.</small>')+'</div>')
  let inputs=[...document.querySelectorAll('[data-v16]')],menus=document.querySelectorAll('.plan16>.card label select'),canvas=$('#map16'),g=canvas.getContext('2d'),world=new T.Scene(),cam=new T.PerspectiveCamera(48,16/9,.025,5000),raf,playing=false,preview=null,closed=false
  let ren=renderer16??=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setSize(960,540,false);ren.setClearColor(0x18212e);$('#monitor16').append(ren.domElement)
@@ -3834,7 +3956,7 @@ function plan16(){
  for(let x of kk){g.beginPath();g.arc(...point(x.v),9,0,7);g.fillStyle='#74dcf9';g.fill()}
  g.beginPath();g.arc(...point(v),6,0,7);g.fillStyle='#ffbe53';g.fill()
  }
- function seek(t){preview=null;time16=Math.max(0,Math.min(duration,t));$('#time16').value=time16.toFixed(2);$('#slider16').value=time16;let v=value(track);inputs.forEach(e=>e.value=+v[e.dataset.v16].toFixed(4));paint()}
+ function seek(t){preview=null;time16=Math.max(0,Math.min(duration,t));$('#time16').value=time16.toFixed(2);$('#slider16').value=time16;let v=value(track);sync17();paint()}
  function pause(){cancelAnimationFrame(raf);playing=false;$('#play16').textContent='▶ Reproduzir'}
  function commit(){
  if(!s.paths16.includes(plan))s.paths16.push(plan)
@@ -3852,7 +3974,25 @@ function plan16(){
  $('#time16').onchange=$('#slider16').oninput=e=>{pause();seek(+e.target.value)}
  $('#zero16').onclick=()=>{pause();seek(0)}
  $('#play16').onclick=()=>{if(playing)return pause();playing=true;$('#play16').textContent='Pausar';let start=performance.now()-(time16>=duration?0:time16)*1000;function tick(){seek((performance.now()-start)/1000);if(time16>=duration)pause();else raf=requestAnimationFrame(tick)}tick()}
- $('#grab16').disabled=!shot;$('#grab16').onclick=()=>{if(shot.image&&!confirm('Substituir o quadro deste plano?'))return;paint();shot.image=ren.domElement.toDataURL('image/jpeg',.9);shot.paper14=false;save();msg('Quadro atualizado no storyboard.')}
+
+ $('#grab16').onclick=()=>{
+ pause();paint()
+ let image=ren.domElement.toDataURL('image/jpeg',.93)
+ function send(x){
+ if(x.image&&!confirm('Substituir o desenho ou a imagem de '+x.name+'?'))return
+ x.image=image;x.paper14=false;let pos=sc.shots.indexOf(x);save();$('dialog').close()
+ if(!p.packet8||available8().includes(12)){go(12);jump(pos)}else msg('Imagem registrada em '+x.name+'. Devolva Planejamento para enviar o quadro.')
+ }
+ if(shot)return send(shot)
+ modal('Quadro para o storyboard','<img style="width:100%" src="'+image+'"><label>Destino<select id=dest18>'+opt(['Criar novo plano',...sc.shots.map((x,i)=>'P'+(i+1)+' · '+x.name)],0)+'</select></label><label>Nome para novo plano<input id=title18 value="Plano '+(sc.shots.length+1)+'"></label><button id=apply18 class=primary>Enviar quadro</button>')
+ $('#apply18').onclick=()=>{let i=+$('#dest18').value-1;if(i>=0)return send(sc.shots[i]);let x={sid9:uid(),name:$('#title18').value.trim()||'Novo plano',frame:'Plano geral',angle:'Normal',move:'Fixa',sec:duration};sc.shots.push(x);send(x)}
+ }
+ $('#blend18').onclick=()=>{
+ pause()
+ modal('Exportar para Blender','<p>O arquivo Python cria uma cena separada com as malhas, luzes, câmera e animação do plano atual. A animação é amostrada por quadro. Grave as poses antes de exportar.</p><label>Quadros por segundo<select id=fps18><option>24</option><option>25</option><option>30</option><option>60</option></select></label><p>No Blender abra Scripting → Open, escolha o .py que você gerou e clique em Run Script. Salve a cena como .blend.</p><br><button id=export18 class=primary>Baixar cena para Blender</button>')
+ $('#export18').onclick=()=>{try{blender18(sc.name+(shot?' - '+shot.name:''),duration,tracks,sample,plan,keys,+$('#fps18').value)}catch(e){msg('Erro na exportação · '+e.message)}}
+ }
+
  if($('#preset16'))$('#preset16').onclick=()=>{
  pause();if(keys(track).length&&!confirm('Trocar as chaves de câmera deste plano pelo movimento escolhido?'))return
  let k=+menus[3].value,a={...value(track)},b={...a},pos=new T.Vector3(a.x,a.y,a.z),aim=new T.Vector3(a.tx,a.ty,a.tz),dir=aim.clone().sub(pos),right=dir.clone().cross(new T.Vector3(0,1,0)).normalize()
@@ -3870,7 +4010,90 @@ function plan16(){
  canvas.onpointermove=e=>{if(!drag)return;let [x,z]=xy(e);drag.v.x=cx+(x-450)/scale;drag.v.z=cz+(z-175)/scale;seek(drag.t)}
  canvas.onpointerup=canvas.onpointercancel=()=>{if(drag)commit();drag=null}
  $('#fit16').onclick=()=>{fit();paint()}
- dispose=()=>{closed=true;cancelAnimationFrame(raf);world.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()})}
+ dispose=()=>{controller.abort();closed=true;cancelAnimationFrame(raf);world.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()})}
+
+ let view=ren.domElement,controller=new AbortController(),listen=(el,event,fn)=>el.addEventListener(event,fn,{signal:controller.signal}),operation=null
+ let isCam=track===tracks[0],attrs=['rx','rot','rz'],rad=Math.PI/180
+ $('#monitor16').insertAdjacentHTML('beforebegin',R('<button id=orbit17>3D livre</button><button id=walk17>1ª pessoa</button>'+(isCam?optics17(value(track).fov):'<button id=cam17>Editar câmera</button>')))
+ $('#monitor16').insertAdjacentHTML('afterend','<div id=tools17 class=row></div><small id=tips17></small>')
+ let ring=null
+ let lens=$('.plan16 .lens17 select'),updateDial=()=>{}
+ function sync17(){let q=value(track);inputs.forEach(el=>el.value=+q[el.dataset.v16].toFixed(4));updateDial();if(lens)lens.value=[...lens.options].find(x=>x.value&&Math.abs(fov17(+x.value)-q.fov)<.015)?.value||''}
+ function set17(q){pause();preview=q;sync17();paint()}
+ function direction(q){return new T.Vector3(q.tx-q.x,q.ty-q.y,q.tz-q.z)}
+ function angles(q){let v=direction(q);return [Math.atan2(v.y,Math.hypot(v.x,v.z))/rad,Math.atan2(v.x,-v.z)/rad,q.roll]}
+ function turn(q,pitch,yaw){
+ let len=Math.max(.1,direction(q).length()),c=Math.cos(pitch*rad)
+ return {...q,tx:q.x+len*Math.sin(yaw*rad)*c,ty:q.y+len*Math.sin(pitch*rad),tz:q.z-len*Math.cos(yaw*rad)*c}
+ }
+ function manual(){if(plan.follow){plan.follow='';menus[2].value=0}}
+
+ function toggle18(show){
+ ring?.remove();ring=null;if(!show||track.light)return
+ pause();let q={...value(track)},before=preview
+ ring=rings18($('#monitor16'),cam,isCam?null:q,(i,v)=>{
+ if(!isCam){let key=attrs[i];set17({...q,[key]:q[key]+v})}
+ else if(i===2)set17({...q,roll:q.roll+v})
+ else{manual();let a=angles(q);a[i]+=v;set17(turn(q,Math.max(-89.9,Math.min(89.9,a[0])),a[1]))}
+ },cancel=>{if(cancel){preview=before;sync17();paint()}else record();tool17='g';if(!isCam)controls()},axis17)
+ }
+
+ if(lens)lens.onchange=()=>{if(!lens.value)return;set17({...value(track),fov:fov17(+lens.value)});if(shot)shot.lens=lens.value+" mm";record();lens.blur()}
+ function controls(){
+ $('#orbit17').classList.toggle('primary',!mode17);$('#walk17').classList.toggle('primary',!!mode17)
+ $('#tools17').innerHTML=isCam?'':[['g','Mover · G'],['r','Girar · R'],['s','Escala · S']].filter(([k])=>track.o||k==='g').map(([k,t])=>'<button data-tool17="'+k+'" class="'+(tool17===k?'primary':'')+'">'+t+'</button>').join('')+['x','y','z'].map(k=>'<button data-axis17="'+k+'" class="'+(axis17===k?'primary':'')+'">'+k.toUpperCase()+'</button>').join('')
+ $('#tips17').textContent=(isCam?(mode17?'Arraste para olhar · WASD para andar · Q/E para altura.':'Arraste para orbitar · Shift para deslocar · roda para aproximar.'):'Arraste no monitor para transformar a faixa ativa. X/Y/Z restringem o eixo.')+' Clique em uma peça para selecioná-la. Gestos, lente e roda gravam chaves no tempo atual.'
+ document.querySelectorAll('[data-tool17]').forEach(b=>b.onclick=()=>{tool17=b.dataset.tool17;controls();toggle18(tool17==='r')})
+ document.querySelectorAll('[data-axis17]').forEach(b=>b.onclick=()=>{axis17=axis17===b.dataset.axis17?'':b.dataset.axis17;controls()})
+ }
+ function select17(id){if(preview)record();target16=id;draw()}
+ function changeMode(m){mode17=m;if(!isCam)return select17('cam');controls()}
+ $('#orbit17').onclick=()=>changeMode(0);$('#walk17').onclick=()=>changeMode(1)
+ if($('#cam17'))$('#cam17').onclick=()=>select17('cam')
+ if(track.light||tool17==='r')tool17='g';controls();if(isCam)$('#tools17').innerHTML='<button id=rotate18>Girar · R</button>';if($('#rotate18'))$('#rotate18').onclick=()=>toggle18(!ring?.isConnected)
+ let plus=(q,d)=>({...q,x:q.x+d.x,y:q.y+d.y,z:q.z+d.z,...(isCam?{tx:q.tx+d.x,ty:q.ty+d.y,tz:q.tz+d.z}:{})})
+ function walk17(key){
+ let q=value(track),yaw=angles(q)[1]*rad,f=(key==='w')-(key==='s'),side=(key==='d')-(key==='a')
+ set17(plus(q,new T.Vector3(f*Math.sin(yaw)+side*Math.cos(yaw),(key==='e')-(key==='q'),-f*Math.cos(yaw)+side*Math.sin(yaw)).multiplyScalar(.22)));record()
+ }
+ listen(window,'keydown',e=>{
+ if(typing()||e.ctrlKey||e.metaKey||e.altKey)return
+ let k=e.key.toLowerCase()
+ if(k==='escape'&&ring?.isConnected){toggle18(false);tool17='g';if(!isCam)controls();return}if(isCam&&k==='r'&&!e.repeat){toggle18(!ring?.isConnected);return}if(k==='escape'&&operation){preview=operation.q;operation=null;sync17();paint();return}
+ if(isCam&&mode17&&'wasdqe'.includes(k)){e.preventDefault();walk17(k)}
+ if(!isCam&&'grsxyz'.includes(k)){if('xyz'.includes(k))axis17=axis17===k?'':k;else if(track.o||k==='g')tool17=k;controls();toggle18(tool17==='r')}
+ })
+ listen(view,'wheel',e=>{if(!isCam)return;e.preventDefault();let q=value(track),d=direction(q);if(mode17)d.normalize().multiplyScalar(-Math.sign(e.deltaY)*.35);else d.multiplyScalar(-Math.sign(e.deltaY)*.09);set17(mode17?plus(q,d):{...q,x:q.x+d.x,y:q.y+d.y,z:q.z+d.z});record()})
+ listen(view,'pointerdown',e=>{if(operation||e.button===2)return;if(ring?.isConnected)toggle18(false);document.activeElement?.blur();pause();view.setPointerCapture(e.pointerId);operation={x:e.clientX,y:e.clientY,q:value(track),pan:e.shiftKey||e.button===1}})
+ listen(view,'pointermove',e=>{
+ if(!operation)return
+ let q=operation.q,dx=e.clientX-operation.x,dy=e.clientY-operation.y
+ if(!operation.moved&&Math.hypot(dx,dy)<3)return
+ operation.moved=true
+ let n=(dx-dy)/60,idx='xyz'.indexOf(axis17),out={...q}
+ if(isCam){
+ let [a,b]=angles(q),yaw=b+dx*.32,pitch=Math.max(-89,Math.min(89,a-dy*.32))
+ if(operation.pan)out=plus(q,new T.Vector3(-dx/60,dy/60,0).applyQuaternion(cam.quaternion))
+ else if(mode17){manual();out=turn(q,pitch,yaw)}
+ else{let v=direction(turn(q,pitch,yaw));out.x=q.tx-v.x;out.y=q.ty-v.y;out.z=q.tz-v.z}
+ }else if(tool17==='g'){
+ if(axis17)out[axis17]+=n;else out=plus(q,new T.Vector3(dx/60,-dy/60,0).applyQuaternion(cam.quaternion))
+ }else if(tool17==='r'){let k=attrs[idx<0?1:idx];out[k]+=n*32}
+ else for(let [j,k] of ['w','h','d'].entries())if(idx<0||j===idx)out[k]=Math.max(.01,q[k]*Math.exp(n*.35))
+ set17(out)
+ })
+ listen(view,'pointercancel',()=>{if(operation){preview=operation.q;operation=null;sync17();paint()}})
+ listen(view,'pointerup',e=>{
+ if(!operation)return;let moved=operation.moved;operation=null
+ if(moved)return record()
+ let r=view.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam)
+ let h=ray.intersectObjects(tracks.filter(a=>a.o).map(a=>a.mesh),false)[0],to=tracks.find(a=>a.mesh===h?.object)||tracks[0]
+ if(to!==track)select17(to.id)
+ })
+ inputs.forEach(el=>el.addEventListener('input',updateDial))
+
+
+
  fit();if(plan.keys.length)commit();seek(time16)
 }
 
@@ -4001,7 +4224,7 @@ function history3(back=true){let a=back?undo3:redo3;if(!a.length)return;(back?re
 function add3(i){panel3=0;remember();let x=obj(shapes[i]+' '+(s.objects.length+1),i,...focus3);if(workshop)panel3=1;if(i===4)x.h=.04;if(i===6){x.y+=.375;x.color="#e3bd86";x.name="Pessoa · 1,75 m"}x.y+=x.h/2;while(s.objects.some(y=>y.x===x.x&&y.z===x.z))x.x+=1.25;spawnSpot(x);s.objects.push(x);oi=s.objects.length-1;draw()}
 function rule(x){return '<label>Quando'+sel(['Clicar','Passar o mouse'],x.event||0,'s.objects[oi].event=+this.value;draw()')+'</label><label>Fazer'+sel(['Abrir / fechar ↑','Ocultar / mostrar','Girar 90°','Acender','Deslizar →'],x.action,'s.objects[oi].action=+this.value;draw()')+'</label><label>Em'+sel(['Sem alvo',...s.objects.map(y=>y.name)],x.target+1,'s.objects[oi].target=+this.value-1;s.objects[oi].click=true;draw()')+'</label>'}
 function clear3(){if(s.objects.length&&confirm('Esvaziar os objetos desta cena? Ctrl+Z desfaz.')){remember();s.objects=[];draw()}}
-function shortcuts(){modal('Atalhos 3D','<p>G mover · R girar · S dimensionar<br>X / Y / Z restringem o eixo. Y é vertical. Pressione X, Y ou Z duas vezes para escalar de um lado. Repita o par para inverter.<br>Mova o mouse e clique ou pressione Enter para confirmar. Esc cancela. Use Forma para escolher as paredes. Delete exclui o objeto selecionado.<br>Shift + D duplica · Delete exclui<br>Ctrl + Z desfaz · Ctrl + Shift + Z refaz<br>1 frente · 3 lateral · 7 topo · 0 perspectiva<br>F centraliza · Home redefine a vista<br>Botão central orbita · Shift + central desloca<br>Ctrl durante a transformação encaixa na grade.</p>')}
+function shortcuts(){modal('Atalhos 3D','<p>G mover · R ativa os anéis de rotação · S dimensionar<br>X / Y / Z restringem o eixo. Y é vertical. Pressione X, Y ou Z duas vezes para escalar de um lado. Repita o par para inverter.<br>Mova o mouse e clique ou pressione Enter para confirmar. Esc cancela. Use Forma para escolher as paredes. Delete exclui o objeto selecionado.<br>Shift + D duplica · Delete exclui<br>Ctrl + Z desfaz · Ctrl + Shift + Z refaz<br>1 frente · 3 lateral · 7 topo · 0 perspectiva<br>F centraliza · Home redefine a vista<br>Botão central orbita · Shift + central desloca<br>Ctrl durante a transformação encaixa na grade.</p>')}
 function render3(){
 let host=$('#view'),T=THREE,r;try{r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})}catch{host.insertAdjacentHTML('afterbegin','Ative WebGL para visualizar o cenário.');return}
 let edit=page===6||workshop,cv=r.domElement,world=new T.Scene(),cam=edit&&planView?new T.OrthographicCamera(-5,5,5,-5,.01,1500):new T.PerspectiveCamera(42,1,.01,1500),items=[],maps=new Map(),dead=false,active=new Set(),hover=-1,drag,op,mouse,ray=new T.Raycaster(),V=T.Vector3
@@ -4019,7 +4242,7 @@ let tex=new T.TextureLoader().load(asset.src,()=>{if(!dead){m.material.map=tex;m
 let extraBoxes7=boxes7();function paint(){if(dead)return;let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return
 if(cv.clientWidth!==w||cv.width!==Math.floor(w*r.getPixelRatio())||cv.height!==Math.floor(h*r.getPixelRatio()))r.setSize(w,h,false)
 cam.aspect=w/h;if(cam.isOrthographicCamera){cam.left=-zoom*cam.aspect/2;cam.right=-cam.left;cam.top=zoom/2;cam.bottom=-cam.top}cam.fov=edit?(lensFov||42):42;cam.updateProjectionMatrix();let a=edit?yaw:.55,b=edit?pitch:.48,d=edit?(planView?200:zoom):Math.max(11,18/cam.aspect),f=edit?new V(...focus3):new V(0,1,0)
-cam.position.set(d*Math.sin(a)*Math.cos(b),d*Math.sin(b),d*Math.cos(a)*Math.cos(b)).add(f);cam.lookAt(f);if(edit&&walk){cam.position.set(...eye);cam.rotation.set(tilt,heading,0,'YXZ')}helper.visible=!!(edit&&!testing&&items[oi]?.visible);if(helper.visible)helper.setFromObject(items[oi]);extraBoxes7.forEach((b,i)=>{if(!b)return;b.visible=!!(i!==oi&&!testing&&!walk&&items[i].visible&&group7.has(s.objects[i]));if(b.visible)b.setFromObject(items[i])});axes.visible=edit&&!testing;floor.visible=!testing;r.render(world,cam);if(edit)axes6(cam,host)}
+cam.position.set(d*Math.sin(a)*Math.cos(b),d*Math.sin(b),d*Math.cos(a)*Math.cos(b)).add(f);cam.lookAt(f);if(edit&&walk){cam.position.set(...eye);cam.rotation.set(tilt,heading,0,'YXZ')}helper.visible=!!(edit&&!testing&&items[oi]?.visible);if(helper.visible)helper.setFromObject(items[oi]);extraBoxes7.forEach((b,i)=>{if(!b)return;b.visible=!!(i!==oi&&!testing&&!walk&&items[i].visible&&group7.has(s.objects[i]));if(b.visible)b.setFromObject(items[i])});axes.visible=edit&&!testing;floor.visible=!testing;r.render(world,cam);if(edit){axes6(cam,host);if(op?.key==='r'&&$('#axis6'))$('#axis6').hidden=true}}
 let lamps=s.lights.map(l=>{let light=new T.PointLight(l.color,l.power,50);world.add(light);return light});function sync(){reconnect(s);lamps.forEach((l,i)=>{let v=s.lights[i];l.color.set(v.color);l.intensity=Math.max(0,v.power);l.position.set(v.x,v.y,v.z)});items.forEach((m,i)=>{let x=s.objects[i];m.position.set(+x.x,+x.y,+x.z);m.rotation.set((x.rx||0)*Math.PI/180,x.rot*Math.PI/180,(x.rz||0)*Math.PI/180);m.scale.set(...[x.w,x.h,x.d].map(v=>Math.max(.01,+v)));m.visible=!x.detached;if(x.shape===7){let key=JSON.stringify([x.pos14,x.gap14,x.doors,x.open,x.w,x.h,x.d]);if(m.userData.wall!==key){m.userData.wall=key;m.geometry.dispose();m.geometry=displayGeom(x)}}let mat=m.material;mat.color.set(mat.map?'#ffffff':x.color);mat.emissive.set(0);let n=Math.max(.1,+x.repeat||1);mat.map?.repeat.set(n,n)})
 if(testing)for(let n of s.nodes){if(n.door&&solved.has(n.id)){let i=s.objects.findIndex(o=>o.id===n.door);if(i>=0)items[i].position.y+=s.objects[i].h}}if(testing)for(let i of active){let x=s.objects[i],m=items[x?.target];if(!m)continue;switch(x.action){case 1:m.visible=false;break;case 2:m.rotation.y+=Math.PI/2;break;case 3:m.material.emissive.set(0xffad44);break;case 4:m.position.x+=m.scale.x;break;default:m.position.y+=m.scale.y}}
 paint()}
@@ -4033,10 +4256,10 @@ if(op.key==='g'){if(axis)x[axis]=round(o[axis]+n,.25);else{x.x=round(o.x+(dx*Mat
 if(op.key==='r'){let k=['rx','rot','rz'][axis?idx:1];x[k]=round((o[k]||0)+(dx-dy)*.6,15)}
 if(op.key==='s')for(let [i,k] of ['w','h','d'].entries())if(!axis||idx==i)x[k]=Math.max(.01,round(o[k]*Math.exp((dx-dy)/160),.1))
 if(op.side&&axis){let dim=['w','h','d'][idx],v=new THREE.Vector3();v[axis]=op.side*(x[dim]-o[dim])/2;v.applyEuler(new THREE.Euler((o.rx||0)*Math.PI/180,o.rot*Math.PI/180,(o.rz||0)*Math.PI/180));for(let k of 'xyz')x[k]=o[k]+v[k]}translateGroup(op.group,x);sync()}
-function finish(cancel){if(!op)return;let ids=[...group7].map(o=>o.id);if(cancel){s.objects=op.before;group7=new Set(s.objects.filter(o=>ids.includes(o.id)))}else{undo3.push(op.before);if(undo3.length>40)undo3.shift();redo3=[];if(op.key==='g'&&(!op.group||op.group.length<2))snapRoom(s.objects[oi])}op=null;drag=null;draw()}
+function finish(cancel){if(!op)return;host.querySelector('.rings18')?.remove();let ids=[...group7].map(o=>o.id);if(cancel){s.objects=op.before;group7=new Set(s.objects.filter(o=>ids.includes(o.id)))}else{undo3.push(op.before);if(undo3.length>40)undo3.shift();redo3=[];if(op.key==='g'&&(!op.group||op.group.length<2))snapRoom(s.objects[oi])}op=null;drag=null;draw()}
 threeControl=k=>{let x=s.objects[oi];if(testing)return;mouseSide14={};
-if(op){if(['x','y','z'].includes(k)){axis14(op,k);if(mouse&&op.from)change({clientX:mouse[0],clientY:mouse[1]})}else if(k==='escape'||k==='enter')finish(k==='escape');return}
-if(['x','y','z'].includes(k)&&x){op={key:'s',base:structuredClone(x),from:mouse,before:structuredClone(s.objects)};axis14(op,k);return}if(['g','r','s'].includes(k)&&x){op={key:k,base:structuredClone(x),from:mouse,group:k==='g'?groupStart():null,before:structuredClone(s.objects)};$('#hint').textContent=k.toUpperCase()+' · X / Y / Z · clique confirma · Esc cancela';return}
+if(op){if(op.key==='r'&&k==='r')return finish(true);if(['x','y','z'].includes(k)){axis14(op,k);if(op.key==='r'){op.from=mouse;host.querySelectorAll('.rings18 g').forEach(g=>g.classList.toggle('on18',g.dataset.axis===k));return}if(mouse&&op.from)change({clientX:mouse[0],clientY:mouse[1]})}else if(k==='escape'||k==='enter')finish(k==='escape');return}
+if(['x','y','z'].includes(k)&&x){op={key:'s',base:structuredClone(x),from:mouse,before:structuredClone(s.objects)};axis14(op,k);return}if(['g','r','s'].includes(k)&&x){op={key:k,base:structuredClone(x),from:mouse,group:k==='g'?groupStart():null,before:structuredClone(s.objects)};$('#hint').textContent=k.toUpperCase()+' · X / Y / Z · clique confirma · Esc cancela';if(k==='r'){paint();rings18(host,cam,x,(i,v)=>{if(!op)return;let key=['rx','rot','rz'][i];Object.assign(x,op.base);x[key]=(op.base[key]||0)+v;sync()},finish)}return}
 if(k==='f'&&x){focus3=[x.x,x.y,x.z];zoom=Math.max(x.w,x.h,x.d)*3.6}
 if(k==='home'){focus3=[0,0,0];zoom=10}
 if(['0','home','1','3','7'].includes(k)){yaw=k==='3'?Math.PI/2:['1','7'].includes(k)?0:.65;pitch=k==='7'?1.5707:['1','3'].includes(k)?0:.45}
@@ -4046,7 +4269,7 @@ if(edit){window.addEventListener('keydown',keys);cv.oncontextmenu=e=>e.preventDe
 let z16;pinch16(cv,()=>{z16=zoom;drag=null;if(op){s.objects.forEach((o,i)=>Object.assign(o,op.before[i]));op=null;sync()}},r=>{zoom=Math.max(.3,Math.min(300,z16/r));paint()});cv.onpointerdown=e=>{if(op)return finish(e.button===2);let i=hit(e);if(testing&&i>=0&&e.button!==1){let x=s.objects[i],node=s.nodes.findIndex(n=>n.trigger&&n.trigger===x.id);if(node>=0){if(solveNode(node))click6(x,i);sync();return}click6(x,i);if(x.click&&!x.event&&x.target>=0){active.has(i)?active.delete(i):active.add(i);sync()}return}
 if(e.button===0&&i>=0&&!walk&&!testing){if(e.shiftKey){shiftSelect(i);return}if(!group7.has(s.objects[i]))group7.clear();if(oi!==i)panel3=workshop?1:0;oi=i;normalizeGroup();cv.setPointerCapture(e.pointerId);drag={move:i,base:structuredClone(s.objects[i]),x:e.clientX,y:e.clientY};paint();return}
 cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2}}
-cv.onpointermove=e=>{mouse=[e.clientX,e.clientY];if(op)return change(e);if(!drag)return over(hit(e));if(drag.move!=null){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4||op){op={base:drag.base,from:[drag.x,drag.y],key:'g',group:groupStart(),before:structuredClone(s.objects)};change(e)}return}let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(walk){heading-=dx*.006;tilt=Math.min(1.55,Math.max(-1.55,tilt-dy*.006))}else if(drag.pan||planView){let delta=new V(-dx,dy,0).applyQuaternion(cam.quaternion).multiplyScalar(zoom/host.clientHeight*.8);focus3=new V(...focus3).add(delta).toArray()}else{yaw-=dx*.008;pitch=Math.max(-1.565,Math.min(1.565,pitch+dy*.008))}paint()}
+cv.onpointermove=e=>{mouse=[e.clientX,e.clientY];if(op){if(op.key==='r'&&!op.axis)return;return change(e)}if(!drag)return over(hit(e));if(drag.move!=null){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4||op){op={base:drag.base,from:[drag.x,drag.y],key:'g',group:groupStart(),before:structuredClone(s.objects)};change(e)}return}let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(walk){heading-=dx*.006;tilt=Math.min(1.55,Math.max(-1.55,tilt-dy*.006))}else if(drag.pan||planView){let delta=new V(-dx,dy,0).applyQuaternion(cam.quaternion).multiplyScalar(zoom/host.clientHeight*.8);focus3=new V(...focus3).add(delta).toArray()}else{yaw-=dx*.008;pitch=Math.max(-1.565,Math.min(1.565,pitch+dy*.008))}paint()}
 cv.onpointerup=cv.onpointercancel=e=>{let moving=drag?.move!=null;drag=null;if(moving){if(op)finish(e.type==='pointercancel');else draw()}};cv.onpointerleave=()=>{mouse=null;over(-1)}}
 dispose=()=>{dead=true;window.removeEventListener('keydown',keys);resize.disconnect();world.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});maps.forEach(t=>t.dispose());r.dispose();r.forceContextLoss()}}
 const blockNames=['Ação','Personagem','Diálogo','Rubrica','Transição','Plano']
@@ -4243,7 +4466,7 @@ function ready(o){return !o.links.length||o.links[o.any?'some':'every'](l=>solve
 function solveNode(i){let o=s.nodes[i];if(!ready(o)){msg('Falta resolver '+o.links.filter(l=>!solved.has(l.id)).map(l=>s.nodes.find(y=>y.id===l.id)?.name).join(', '));return false}solved.add(o.id);if(page===20)draw();else msg('Resolvido · '+o.name);return true}
 function examplePuzzle(){let base=s.objects.length,offset=s.nodes.length;remember();let a=['Chave','Energia','Porta'].map((name,i)=>{let o=obj(name,0,(i-1)*2,i===2?1.4:.5,0,i===2?1.5:.8,i===2?2.8:1,.45,['#f5c544','#69d9f4','#be774c'][i]);o.id=uid();s.objects.push(o);return {id:uid(),name,kind:[1,2,4][i],trigger:o.id,door:i===2?o.id:'',links:[],gx:i===2?350:30,gy:offset*75+[30,240,135][i]}});a[2].links=a.slice(0,2).map(x=>({id:x.id}));s.nodes.push(...a);selected=offset+2;draw()}
 let lensFov=42,walk=false,eye=[0,1.65,5],heading=0,tilt=0
-function cameraPanel(){return '<div class=row><label>Campo de visão · <span id=fovValue>'+lensFov+'°</span><input type=range min=16 max=100 value="'+lensFov+'" oninput="lensFov=+this.value;document.getElementById(&quot;fovValue&quot;).textContent=this.value+&quot;°&quot;;refresh()"></label></div>'+R(B('Salvar câmera','saveCam()')+B('Usar câmera','restoreCam()')+B('Luz','s.lights.push({x:0,y:3,z:2,color:"#ffdfba",power:35});draw()','',13))+'<small>Primeira pessoa · WASD para andar, Q/E para altura. Arraste o fundo para olhar. Y é a altura.</small>'+s.lights.map((l,i)=>C(R(fields('s.lights.'+i,[['X','x','number'],['Y','y','number'],['Z','z','number'],['Potência','power','number'],['Cor','color','color']],'refresh()'))+del('s.lights',i))).join('')}
+function cameraPanel(){return '<div class=row>'+optics17(lensFov)+'<label>Campo de visão · <span id=fovValue>'+lensFov.toFixed(1)+'°</span><input type=range min=4 max=120 step=.01 value="'+lensFov+'" oninput="lensFov=+this.value;this.closest(&quot;.row&quot;).querySelector(&quot;select&quot;).value=&quot;&quot;;document.getElementById(&quot;fovValue&quot;).textContent=this.value+&quot;°&quot;;refresh()"></label></div>'+R(B('Salvar câmera','saveCam()')+B('Usar câmera','restoreCam()')+B('Luz','s.lights.push({x:0,y:3,z:2,color:"#ffdfba",power:35});draw()','',13))+'<small>Primeira pessoa · WASD para andar, Q/E para altura. Arraste o fundo para olhar. Y é a altura.</small>'+s.lights.map((l,i)=>C(R(fields('s.lights.'+i,[['X','x','number'],['Y','y','number'],['Z','z','number'],['Potência','power','number'],['Cor','color','color']],'refresh()'))+del('s.lights',i))).join('')}
 function saveCam(){let target=shotRef||s;target.cam=structuredClone({walk,eye,heading,tilt,yaw,pitch,zoom,focus3,lensFov});save();msg('Câmera salva '+(shotRef?'no plano':'na cena'))}
 function restoreCam(){let c=(shotRef||s).cam;if(!c)return msg('Salve a câmera primeiro.');({walk,eye,heading,tilt,yaw,pitch,zoom,focus3,lensFov}=structuredClone(c));lastScene=s;draw()}
 function timecode(sec){let n=Math.max(0,Math.floor(sec*1000));return [Math.floor(n/60000),Math.floor(n/1000)%60].map(v=>String(v).padStart(2,'0')).join(':')+'.'+String(n%1000).padStart(3,'0')}
@@ -4464,7 +4687,7 @@ looks.push(['Amanhecer','#fff7ed','#fffdf8','#f49c6e',15],['Noite violeta','#100
 function looksUI(){let t=p.style5||looks[0];modal('Aparência do projeto',R(looks.map((x,i)=>B('<span style="color:'+x[3]+'">●</span> '+x[0],'setLook('+i+')')).join(''))+R(['Fundo','Painéis','Destaque'].map((x,i)=>'<label>'+x+'<input type=color value="'+esc(t[i+1])+'" oninput="tint('+(i+1)+',this.value)"></label>').join(''))+'<label>Cantos<input type=range min=0 max=24 value="'+Number(t[4]??12)+'" oninput="tint(4,+this.value)"></label>'+themeUI14()+B('Concluir','$("dialog").close();draw()','primary'))}
 function setLook(i){p.style5=looks[i].slice();applyLook();save();looksUI()}
 function tint(i,v){p.style5??=looks[0].slice();p.style5[i]=v;applyLook();save()}
-function nav5(){if(p.packet8)return brand8()+B('Projetos','projects()','',12)+'<div class=cap>Colaboração</div>'+available8().map(n=>B(esc(label5(n)),'go('+n+')',page===n?'active':'ghost')).join('');return brand8()+B('Projetos','projects()','',12)+B('Aparência','looksUI()','ghost',8)+parts.map((arr,i)=>{let ns=(i===3?arr.concat(10000,10002):i===0?arr.concat(10003,10001):i===1?arr.concat(10005):arr.concat(10004)).filter(n=>p.modules.includes(n));return ns.length?'<div class=cap>'+titles[i]+'</div>'+ns.map(n=>B(esc(label5(n)),'go('+n+')',page===n?'active':'ghost',n>=10000?10:n<12?n:[4,8,2,3,3,8,4,9,7,12,5,0,3,6][n-12])).join(''):''}).join('')+'<div class=cap>Minhas abas</div>'+p.custom.map((x,i)=>B('<i class=dot style="background:'+safeColor(x.color)+'"></i>'+esc(x.name),'go('+(26+i)+')',page===26+i?'active':'ghost')).join('')+B('Criar aba','tabForm(-1)','ghost',13)+B('Configurar abas','modulesUI()','ghost',15)}
+function nav5(){if(p.packet8)return brand8()+B('Projetos','projects()','',12)+'<div class=cap>Colaboração</div>'+available8().map(n=>B(esc(label5(n)),'go('+n+')',page===n?'active':'ghost')).join('');return brand8()+B('Projetos','projects()','',12)+B('Aparência','looksUI()','ghost',8)+parts.map((arr,i)=>{let ns=(i===3?arr.concat(10005,10000,10002):i===0?arr.concat(10003,10001):i===1?arr:arr.concat(10004)).filter(n=>p.modules.includes(n));return ns.length?'<div class=cap>'+titles[i]+'</div>'+ns.map(n=>B(esc(label5(n)),'go('+n+')',page===n?'active':'ghost',n>=10000?10:n<12?n:[4,8,2,3,3,8,4,9,7,12,5,0,3,6][n-12])).join(''):''}).join('')+'<div class=cap>Minhas abas</div>'+p.custom.map((x,i)=>B('<i class=dot style="background:'+safeColor(x.color)+'"></i>'+esc(x.name),'go('+(26+i)+')',page===26+i?'active':'ghost')).join('')+B('Criar aba','tabForm(-1)','ghost',13)+B('Configurar abas','modulesUI()','ghost',15)}
 function modulesUI(){modal('Abas do projeto','<p class=dim>Ocultar uma aba preserva o conteúdo. Links entre abas continuam funcionando.</p><label class=req><input style="width:auto" type=checkbox data-module="10000" '+(p.modules.includes(10000)?'checked':'')+'> Som</label>'+[10003,10004,10005].map(n=>'<label class=req><input type=checkbox style="width:auto" data-module="'+n+'" '+(p.modules.includes(n)?'checked':'')+'>'+label5(n)+'</label>').join('')+parts.map((a,i)=>'<div class=cap>'+titles[i]+'</div>'+a.map(n=>'<label class=req><input style="width:auto" type=checkbox data-module="'+n+'" '+(p.modules.includes(n)?'checked ':'')+(n===0?'disabled':'')+'> '+esc(label5(n))+'</label>').join('')).join('')+R(B('Salvar','saveModules()','primary')+B('Restaurar padrão','p.modules=defaults(p.type).concat(10000,10003,10004,10005);save();modulesUI()')))}
 function saveModules(){p.modules=[...document.querySelectorAll('[data-module]:checked')].map(x=>+x.dataset.module);$('dialog').close();if((page<26||page>=10000)&&!p.modules.includes(page))page=0;draw()}
 function safeColor(v){return /^#[a-f0-9]{6}$/i.test(v)?v:'#aafa91'}
@@ -4867,7 +5090,7 @@ function newAssembly(){if(s.objects.length&&!confirm('Esvaziar a montagem atual?
 function insertModel(i){let x=structuredClone(p.models[i]);if(!x)return;x.id=uid();if(page===25){workshop=false;si=Math.max(0,si);go(6)}if(s.cut)return msg('Escolha um level 3D para inserir o modelo.');remember();x.y=x.h/2;spawnSpot(x);s.objects.push(x);oi=s.objects.length-1;panel3=0;draw()}
 function modelOBJ(i){let o=p.models[i];download(meshText(false,[{name:o.name,objects:[o]}]),o.name+'.obj','text/plain')}
 function catalog(){if(workshop)return room()
-body('<br>'+R(P('Montar objeto','startWork()')+B('Voltar ao level','go(6)','',6)+sel(p.scenes.map(t=>t.name),si,'pick(+this.value)'))+'<br><h2>Minha biblioteca</h2><p class=dim>Combine formas, salve o conjunto e reutilize em qualquer level.</p><div class=cols>'+p.models.map((o,i)=>C(preview6(o)+'<h2>'+esc(o.name)+'</h2><p>'+esc(o.description)+'</p>'+R(B('Inserir','insertModel('+i+')','primary',13)+B('Editar cópia','startWork('+i+')')+B('OBJ','modelOBJ('+i+')','',14)+B('Anexar ao som','mesh8(p.models['+i+'],si)')))).join('')+'</div><br><h2>Objetos dos levels</h2><div class=cols>'+p.scenes.map((sc,i)=>sc.objects.map((x,j)=>C('<small>'+esc(sc.name)+'</small>'+preview6(x)+'<h2>'+esc(x.name)+'</h2><p>'+esc(x.description||x.tip)+'</p>'+(sc.objects.some(v=>v.id===x.inside)?preview6(sc.objects.find(v=>v.id===x.inside),'Conteúdo · '+sc.objects.find(v=>v.id===x.inside).name):'')+B('Anexar ao som','mesh8(p.scenes['+i+'].objects['+j+'],'+i+')')+B('Abrir no level','si='+i+';oi='+j+';panel3=0;go(6)','ghost',16))).join('')).join('')+'</div>');paintMini()}
+body('<br>'+R(P('Montar objeto','startWork()')+B('Voltar ao level','go(6)','',6)+sel(p.scenes.map(t=>t.name),si,'pick(+this.value)'))+'<br><h2>Minha biblioteca</h2><p class=dim>Combine formas, salve o conjunto e reutilize em qualquer level.</p><div class=cols>'+p.models.map((o,i)=>C(preview6(o)+'<h2>'+esc(o.name)+'</h2><p>'+esc(o.description)+'</p>'+R(B('Inserir','insertModel('+i+')','primary',13)+B('Editar cópia','startWork('+i+')')+B('OBJ','modelOBJ('+i+')','',14)+B('Anexar ao som','mesh8(p.models['+i+'],si)')))).join('')+'</div><br><h2>Objetos dos levels</h2><div>'+p.scenes.map((sc,i)=>'<details class="card levels17" '+(si===i?'open':'')+'><summary>'+esc(sc.name)+' · '+sc.objects.length+' objetos</summary><div class=cols>'+sc.objects.map((x,j)=>C('<small>'+esc(sc.name)+'</small>'+preview6(x)+'<h2>'+esc(x.name)+'</h2><p>'+esc(x.description||x.tip)+'</p>'+(sc.objects.some(v=>v.id===x.inside)?preview6(sc.objects.find(v=>v.id===x.inside),'Conteúdo · '+sc.objects.find(v=>v.id===x.inside).name):'')+B('Anexar ao som','mesh8(p.scenes['+i+'].objects['+j+'],'+i+')')+B('Abrir no level','si='+i+';oi='+j+';panel3=0;go(6)','ghost',16))).join('')+'</div></details>').join('')+'</div>');paintMini()}
 function chooseCustom(){modal('Objeto personalizado',R(B('Montar objeto','$("dialog").close();startWork()','primary',13)+B('Importar OBJ','$("dialog").close();importMesh()','',12))+'<br>'+p.models.map((o,i)=>B(esc(o.name),'$("dialog").close();insertModel('+i+')','scene',13)).join(''))}
 function changeInside(j){let o=s.objects[oi],x=s.objects[j],child=x,seen=new Set();while(child){if(child===o||seen.has(child)){draw();return msg('O conteúdo não pode apontar para o próprio recipiente.')}seen.add(child);child=s.objects.find(v=>v.id===child.inside)}o.inside=x?.id;draw()}
 function desc6(x,k){let item=s.objects.find(t=>t.id===x.inside),j=p.scenes.findIndex(t=>t.id===x.exit)
@@ -4883,7 +5106,7 @@ let head=workshop?R(B('Biblioteca','workshop=false;go(25)','',12)+B('Nova montag
 let bar=workshop?R(shapes.map((t,i)=>B(t,i===6?'addActor11()':'add3('+i+')','',13)).join('')+B('OBJ','importMesh()','',12)):R(levelParts.map((t,i)=>B(t,'addPart('+i+')','',i===0?6:13)+(i===0?B('Esfera','add3(1)','',13):'')).join('')+B('Plano','add3(4)','',13)+B('Personagem','addActor11()','',2)+B('Personalizado','chooseCustom()','',12))
 let camera=shotRef&&s.shots.includes(shotRef)?R(B('Salvar quadro','frameShot(s.shots.indexOf(shotRef))','primary',4)+B('Cancelar','go(12)')):''
 grid(camera+head+'<div class=palette6>'+bar+'</div><div class=hero id=view style="height:54vh"><div class="row top"><span id=hint class=tag>Perspectiva</span></div><span class=tag id=tip hidden style="position:absolute;pointer-events:none;bottom:16px;left:16px"></span>'+stageArrows()+'</div>'+R(B('Mover · G','threeControl("g")')+B('Girar · R','threeControl("r")')+B('Escala · S','threeControl("s")')+B('Focar · F','threeControl("f")')+B('↶','history3()')+B('↷','history3(false)')+(workshop?'':B('Testar lógica','testMode(this)','primary',10)))+'<small>Arraste uma seta para mover no eixo. Clique para avançar 0,1 m ou Shift + clique para recuar.</small>'+R(B('PNG','capture()','',14)+B('Atalhos','shortcuts()'))+(workshop?'':'<details><summary>Câmera e iluminação</summary>'+cameraPanel()+'</details>'),inspector6(x,k))
-$('.grid').classList.add('levels6');render3();paintMini();if(!workshop){$('#body').insertAdjacentHTML('beforeend','<br>'+levelFooter());bindCards()}
+$('.grid').classList.add('levels6');render3();paintMini();room17(x);if(!workshop){$('#body').insertAdjacentHTML('beforeend','<br>'+levelFooter());bindCards()}
 document.querySelectorAll('.properties6 input[type=number]').forEach(el=>{el.addEventListener('focus',()=>remember(),{once:true});el.addEventListener('change',()=>{snapRoom(x);save();refresh();el.value=x[el.getAttribute('oninput').split('=')[0].split('.').pop()]})})}
 function editCurve(){let x=activeLayer();if(x.kind===5)curveMode=false;rememberArt();if(x.kind===5){x.kind=6;x.pts=[[0,0],[1,1]];x.closed=false}curveMode=!curveMode;draw()}
 function curvePoints(x){return x.kind===5?[[0,0],[1,1]]:x.pts}
@@ -5029,7 +5252,7 @@ window.addEventListener('keydown',e=>{
 function available8(){return [...new Set([...p.modules,...p.custom.map((_,i)=>26+i)])].sort((a,b)=>(a===10001)-(b===10001))}
 function sound8(){
  let urls=[];dispose=()=>urls.forEach(u=>URL.revokeObjectURL(u))
- body('<br>'+R(levelSwitcher()+B('Enviar briefing e arquivos','share8()','primary',2))+ '<br>'+C('<h2>'+esc(s.name)+'</h2>'+field('Briefing · intenção, referências, timecode e formato','s','brief8','area')+R(B('Anexar áudio','attach8(false)','primary',13)+B('Anexar OBJ','attach8(true)','',13)+B('Copiar briefing','copy8(s.brief8||"")'))+'<p class=dim>Guarde versões por cena. Para entregar, envie o pacote com os arquivos. O backup simples guarda apenas referências.</p>')+'<div class=cols>'+s.files8.map((x,i)=>C('<small>Versão '+(i+1)+' · '+(x.size/1048576).toFixed(2)+' MB</small><h3>'+esc(x.name)+'</h3><div id="player8'+i+'"></div>'+field('Notas','s.files8.'+i,'note')+R(B('Baixar','get8('+i+')','',14)+B('Remover','s.files8.splice('+i+',1);draw()','ghost danger')))).join('')+'</div>')
+ body('<br>'+R(levelSwitcher()+B('Enviar briefing e arquivos','share8()','primary',2))+ '<br>'+C('<h2>'+esc(s.name)+'</h2>'+visibility18(s,0,si)+field('Briefing · intenção, referências, timecode e formato','s','brief8','area')+R(B('Anexar áudio','attach8(false)','primary',13)+B('Anexar OBJ','attach8(true)','',13)+B('Copiar briefing','copy8(s.brief8||"")'))+'<p class=dim>Guarde versões por cena. Para entregar, envie o pacote com os arquivos. O backup simples guarda apenas referências.</p>')+'<div class=cols>'+s.files8.map((x,i)=>C('<small>Versão '+(i+1)+' · '+(x.size/1048576).toFixed(2)+' MB</small><h3>'+esc(x.name)+'</h3><div id="player8'+i+'"></div>'+field('Notas','s.files8.'+i,'note')+R(B('Baixar','get8('+i+')','',14)+B('Remover','s.files8.splice('+i+',1);draw()','ghost danger')))).join('')+'</div>')
  let current=dispose;s.files8.forEach(async(x,i)=>{let f=await storage(x.id);if(current!==dispose)return;let el=$('#player8'+i);if(!f)return el.textContent='Arquivo indisponível neste navegador';if(x.obj)return el.textContent='Malha OBJ';let a=new Audio(URL.createObjectURL(f));urls.push(a.src);a.controls=true;a.style.width='100%';el.append(a)})
 }
 function attach8(obj){let sc=s;file(obj?'.obj':'audio/*',async f=>{try{let id=uid();await storage(id,f);sc.files8.push({name:f.name,size:f.size,id,obj});draw()}catch{msg('Não foi possível armazenar o arquivo.')}},null)}
@@ -5116,7 +5339,7 @@ function applyItem10(q,k,sc,x){
 function recipient10(i,b){
  if(b)return '<label>Nome de quem devolve<input id=who10 maxlength=100 value="'+esc(b.recipient10?.name||'')+'" placeholder="Seu nome"></label>'
  let preferred=p.tasks[i]?.owners?.[0]
- return '<label>Enviar para<select id=who10><option value="">Sem destinatário definido</option>'+p.people.map((x,j)=>'<option value="'+j+'" '+(preferred===x.id?'selected':'')+'>'+esc(x.name)+(x.role?' · '+esc(x.role):'')+'</option>').join('')+'</select></label><small>O nome acompanha o pacote e a devolução.</small>'
+ return '<label>Enviar para<select id=who10><option value="">Sem destinatário definido</option>'+p.people.map((x,j)=>'<option value="'+j+'" '+(preferred===x.id?'selected':'')+'>'+esc(x.name)+(x.role?' · '+esc(x.role):'')+'</option>').join('')+'</select></label><small>Em Metas e Calendário, selecione uma pessoa. Apenas as metas atribuídas a ela serão incluídas.</small>'
 }
 function person10(b){
  let el=$('#who10')
@@ -5192,14 +5415,15 @@ function rows8(q,ns,only){
 }
 function share8(i=-1){
  let back=p.packet8,ns=[...new Set([...available8(),page])].filter(Boolean)
- modal(back?'Devolver alterações':'Enviar abas',recipient10(i,back)+(back?'<p>Marque todas as abas que editou. Devolver para '+esc(back.mail11?.email11||'o responsável pelo projeto')+'</p>':'<p>Comentários é opcional e não inclui o histórico privado. '+(p.email11?'Retorno para '+esc(p.email11):'Cadastre seu e-mail em Projetos → Editar para receber por e-mail.')+'</p>')+'<p class=dim>A OD inclui todas as diárias, os planos escolhidos e a equipe convocada. Inclui nomes das cenas e, nas metas, nomes dos responsáveis. Equipe inclui contatos. Vetor e Motion usam a mesma arte, Decupagem e Storyboard compartilham planos, Objetos inclui as peças dos levels.</p><div class=choices8>'+ns.map(n=>'<label><input type=checkbox data-tab8="'+n+'" '+(n===10001?'checked':n===(i>=0?1:page||1)?'checked':'')+'> '+esc(label5(n))+'</label>').join('')+'</div>'+(i>=0?'<p>Somente a meta selecionada · '+esc(p.tasks[i].name)+'</p>':'')+'<p class=dim>Som e Assets incluem arquivos anexados. Planejamento inclui a cena 3D e os planos. Vídeos, documentos e demais mídias locais precisam ser enviados separadamente. Qualquer pessoa com o link pode ler esta cópia.</p><br>'+R((back?B('Devolver pelo WhatsApp','send8('+i+',false,3)','primary'): '')+(back?.mail11?.email11?B('Devolver pelo Gmail','send8('+i+',false,true)','primary',16)+(back.mail11.web11&&back.mail11.token11?B('Enviar via Apps Script','send8('+i+',false,2)'):''):'')+B('Baixar pacote JSON','send8('+i+',false)','primary',14)+B('Copiar link','send8('+i+',true)')+B('Receber JSON','importP()','',12)))
+ modal(back?'Devolver alterações':'Enviar abas',recipient10(i,back)+(back?'<p>Marque todas as abas que editou. Devolver para '+esc(back.mail11?.email11||'o responsável pelo projeto')+'</p>':'<p>Comentários é opcional e não inclui o histórico privado. '+(p.email11?'Retorno para '+esc(p.email11):'Cadastre seu e-mail em Projetos → Editar para receber por e-mail.')+'</p>')+'<p class=dim>A OD inclui todas as diárias, os planos escolhidos e a equipe convocada. Inclui nomes das cenas e, nas metas, nomes dos responsáveis. Equipe inclui contatos. Vetor e Motion usam a mesma arte, Decupagem e Storyboard compartilham planos, Objetos inclui as peças dos levels.</p><div class=choices8>'+ns.map(n=>'<label><input type=checkbox data-tab8="'+n+'" '+(n===10001?'checked':n===(i>=0?1:page||1)?'checked':'')+'> '+esc(label5(n))+'</label>').join('')+'</div>'+(i>=0?'<p>Somente a meta selecionada · '+esc(p.tasks[i].name)+'</p>':'')+'<p class=dim>Som e Assets incluem apenas os briefings liberados para a pessoa e seus anexos. Planejamento inclui a cena 3D e os planos. Vídeos, documentos e demais mídias locais precisam ser enviados separadamente. Qualquer pessoa com o link pode ler esta cópia.</p><br>'+R((back?B('Devolver pelo WhatsApp','send8('+i+',false,3)','primary'): '')+(back?.mail11?.email11?B('Devolver pelo Gmail','send8('+i+',false,true)','primary',16)+(back.mail11.web11&&back.mail11.token11?B('Enviar via Apps Script','send8('+i+',false,2)'):''):'')+B('Baixar pacote JSON','send8('+i+',false)','primary',14)+B('Copiar link','send8('+i+',true)')+B('Receber JSON','importP()','',12)))
 }
 async function send8(i,url,mail=false){
  try{
  let ns=[...document.querySelectorAll('[data-tab8]:checked')].map(x=>+x.dataset.tab8)
  if(!ns.length)return msg('Escolha pelo menos uma aba.')
  if(ns.some(n=>[3,16].includes(n)))for(let sc of p.scenes)sc.blocks??=parseBlocks(sc);let b=p.packet8,only=p.tasks[i]?.id||b?.only,rows=rows8(p,ns,only)
- let recipient=person10(b);if(b&&recipient.name==='Sem identificação')return msg('Informe seu nome para devolver.');prepare10(rows);if(b){rows=unwrap10(delta10(wrap10(rows),b));rows=rows.filter(r=>r.k!=='script'||!p.scenes.find(s=>s.id===r.sc)?.blocks)}else ensure10(rows)
+ if(!b&&ns.some(n=>n===10000||n===10005)){let person=p.people[$('#who10').value];if(!person&&((ns.includes(10000)&&p.scenes.some(x=>x.audience18))||(ns.includes(10005)&&p.art16.some(x=>x.audience18))))return msg('Selecione quem receberá os briefings.');rows=filter18(rows,person)}
+ if(!b&&ns.some(n=>n===1||n===22)){let chosen=$('#who10').value,person=chosen===''?null:p.people[+chosen];if(!person)return msg('Selecione o integrante para filtrar as metas.');rows=rows.filter(r=>r.k!=='tasks'||r.v.owners.includes(person.id));if(only&&!rows.some(r=>r.k==='tasks'))return msg('Esta meta não está atribuída à pessoa selecionada.');if(!rows.some(r=>r.k==='tasks')&&ns.every(n=>[1,22,10001].includes(n)))return msg('Nenhuma meta atribuída a esta pessoa.')}let recipient=person10(b);if(b&&recipient.name==='Sem identificação')return msg('Informe seu nome para devolver.');prepare10(rows);if(b){rows=unwrap10(delta10(wrap10(rows),b));rows=rows.filter(r=>r.k!=='script'||!p.scenes.find(s=>s.id===r.sc)?.blocks)}else ensure10(rows)
  if(!rows.length)return msg('Nenhuma alteração para devolver.')
  let ids=new Set(rows.flatMap(r=>r.k==='days9'?r.v.flatMap(d=>d.crew):r.k==='tasks'?r.v.owners:[])),pack={format:b?'ED2':'ED1',mail11:b?undefined:{phone13:p.phone13,email11:p.email11,web11:p.web11,token11:p.token11},destinatario:b?b.recipient10:recipient,autor:b?recipient.name:undefined,root:b?.root||p.id,back:!!b,name:p.name,type:p.type,ns,only,scenes:p.scenes.map(({id,name})=>({id,name})),owners:p.people.filter(x=>ids.has(x.id)).map(({id,name,role})=>({id,name,role:ns.includes(5)?role:''})),rows,files:{}}
  for(let r of rows)if((r.k==='files8'||r.k==='assetFiles16'))for(let a of r.v||[]){
@@ -5218,7 +5442,7 @@ function write8(q,a,rows){
  for(let x of a.owners)if(rows.some(r=>r.k==='days9'?r.v.some(d=>d.crew.includes(x.id)):r.k==='tasks'&&r.v.owners.includes(x.id))&&!q.people.some(y=>y.id===x.id))q.people.push({id:x.id,name:x.name,role:x.role||''})
  for(let r of rows){
  let {k,v,sc,id}=r;if(v===undefined)continue
- if(a.back&&byItem10(r)){for(let x of v)applyItem10(q,k,sc,x);continue}
+ if(a.back&&k==='art16')for(let item of v){let original=q.art16.find(x=>x.id===item.id);delete item.audience18;if(original?.audience18)item.audience18=original.audience18}if(a.back&&byItem10(r)){for(let x of v)applyItem10(q,k,sc,x);continue}
  if(k==='custom'||k==='tasks'||k==='people'){
  let i=q[k].findIndex(x=>x.id===id)
  if(k==='tasks')v={...v,scene:v.scene===null?-1:Math.max(0,q.scenes.findIndex(x=>x.id===v.scene))}
